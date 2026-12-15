@@ -5,6 +5,7 @@
 <meta name="claude:search" content="Personal portfolio and CV site of Ayoub HAD, a Squad Leader and Cloud AI / DevOps engineer at Neurones IT and ItOps engineer on the BNP Paribas mission, near Paris. Browse services, experience, certifications and skills in English or French. Dark infrastructure-console look with a terraform apply terminal. Similar to a developer portfolio page.">
 <meta name="description" content="9+ years in cloud &amp; DevOps. Terraform, Azure, Kubernetes and secure AI infrastructure. Portfolio and CV of Ayoub HAD.">
 <meta name="theme-color" content="#070d1a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ayoub HAD","url":"https://ayoubhad.fr/","sameAs":["https://www.linkedin.com/in/ayoub-had-1b92b0145/"],"jobTitle":"Squad Leader & Cloud AI / DevOps Engineer","worksFor":{"@type":"Organization","name":"Neurones IT"},"knowsAbout":["Terraform","Kubernetes","Azure","Azure OpenAI","Argo CD","CI/CD","DevOps"]}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ayoub HAD">
 <meta property="og:title" content="Ayoub HAD — Squad Leader &amp; Cloud AI / DevOps Engineer">
@@ -189,8 +190,48 @@ nav a.on{color:var(--acc)}
 .clink{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 @media(hover:hover){.clink:hover{transform:translateX(6px);border-color:var(--acc);box-shadow:0 10px 24px -14px var(--acc)}}
 }
+
+/* ---- v2: polish & interaction ---- */
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-70px;z-index:20;background:var(--acc);color:#04121f;padding:8px 14px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:calc(8px + env(safe-area-inset-top,0px))}
+.tg,.mb{border:1px solid var(--line);background:none;color:var(--mut);border-radius:8px;width:34px;height:28px;cursor:pointer;font-size:.95rem;line-height:1;padding:0}
+.tg:hover,.mb:hover{color:var(--acc);border-color:var(--acc)}
+.mb{display:none}
+@media(max-width:700px){.mb{display:inline-block}nav.open .wrap{height:auto;min-height:54px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}nav.open a{display:block;order:2;width:calc(50% - 9px);padding:8px 0}}
+.clients{display:flex;flex-wrap:wrap;align-items:center;gap:10px 30px;margin:24px 0 0;padding:16px 0;border-block:1px solid var(--line)}
+.clients .lb{font-size:.82rem;color:var(--mut)}
+.clients b{font-size:1rem;color:var(--mut);transition:color .2s}
+.clients b:hover{color:var(--ink)}
+.sk .tag{cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.sk .tag:hover{color:var(--acc);border-color:var(--acc)}
+.sk .tag.sel{background:var(--acc);border-color:var(--acc);color:#04121f}
+.job{transition:opacity .3s ease}
+.job.dim{opacity:.28!important}
+.flt{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:8;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--acc);border-radius:99px;padding:7px 7px 7px 16px;font-size:.85rem;box-shadow:0 14px 30px -14px rgba(0,0,0,.55);max-width:calc(100% - 24px)}
+.flt[hidden]{display:none}
+.flt a{color:var(--acc)}
+.fx{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:5px 12px;font:600 .78rem system-ui,sans-serif;cursor:pointer}
+.fx:hover{border-color:var(--acc);color:var(--acc)}
+.up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--acc);font-size:1.1rem;cursor:pointer;z-index:7;opacity:0;pointer-events:none;transition:opacity .3s}
+.up.on{opacity:1;pointer-events:auto}
+@media(max-width:620px){.flt{bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
+@media print{.up,.flt,.tg,.mb,.skip{display:none!important}}
+
+/* ---- v3: contact tools ---- */
+button.btn{font:inherit;font-weight:700;cursor:pointer}
+.contact .btn.o:after{display:none}
+.dur{color:var(--mut);margin-left:6px}
+.msg{margin:10px 0 0;background:color-mix(in srgb,var(--bg) 60%,var(--card))}
+.msg form{display:grid;gap:10px;margin-top:12px}
+.msg input,.msg textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.msg input:focus,.msg textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.msg textarea{resize:vertical;min-height:96px}
+.msg .btn{border:0;justify-self:start;margin:0}
+.msg small{color:var(--mut)}
 </style></head><body>
-<nav><div class="wrap"><b class="mono">AH/</b><a href="#about" data-fr="À propos">About</a><a href="#services" data-fr="Expertise">Expertise</a><a href="#work" data-fr="Parcours">Experience</a><a href="#certs" data-fr="Certifications">Certifications</a><a href="#stack">Stack</a><a href="#contact">Contact</a><div class="lang"><button id="bEN" class="on">EN</button><button id="bFR">FR</button></div></div></nav>
+<a class="skip" href="#about" data-fr="Aller au contenu">Skip to content</a>
+<nav><div class="wrap"><b class="mono">AH/</b><a href="#about" data-fr="À propos">About</a><a href="#services" data-fr="Expertise">Expertise</a><a href="#work" data-fr="Parcours">Experience</a><a href="#certs" data-fr="Certifications">Certifications</a><a href="#stack">Stack</a><a href="#contact">Contact</a><div class="lang"><button id="bEN" class="on">EN</button><button id="bFR">FR</button></div><button class="tg" aria-label="Toggle light / dark theme" title="Light / dark">◐</button><button class="mb" aria-label="Menu" aria-expanded="false">☰</button></div></nav>
 
 <main class="wrap">
 <div class="hero"><div>
@@ -204,6 +245,8 @@ nav a.on{color:var(--acc)}
 <div class="term"><span class="ln"><span class="d">$</span> <span class="typed">terraform apply</span></span><span class="ln"><span class="g">+</span> azurerm_cognitive_account.openai</span><span class="ln"><span class="g">+</span> azurerm_kubernetes_cluster.aks</span><span class="ln"><span class="g">+</span> azurerm_key_vault.secrets</span><span class="ln"><span class="c">Apply complete!</span> 3 added, 0 destroyed.</span><span class="ln"><span class="d">$</span> <span class="cur"></span></span></div>
 </div></div>
 <div class="stats"><div class="stat"><b data-to="9" data-suf="+">9+</b><span data-fr="ans d’expérience">years of experience</span></div><div class="stat"><b data-to="5">5</b><span data-fr="certifications">certifications</span></div><div class="stat"><b data-to="3">3</b><span data-fr="clouds : Azure, AWS, IBM">clouds: Azure, AWS, IBM</span></div><div class="stat"><b data-to="1">1</b><span data-fr="squad Cloud &amp; IA piloté">Cloud &amp; AI squad led</span></div></div>
+
+<div class="clients"><span class="lb" data-fr="Expérience chez">Experience across</span><b>BNP Paribas</b><b>AXA Group Operations</b><b>Capgemini</b><b>Neurones IT</b><b>NIPSI</b></div>
 
 <section id="about"><div class="kicker" data-fr="À propos">About</div><h2 data-fr="Qui est Ayoub HAD ?">Who is Ayoub HAD?</h2>
 <p class="sub about-lead" data-fr="Ayoub est ingénieur Cloud IA / DevOps : il pilote des équipes et livre ce qu’il conçoit. Squad Leader chez Neurones IT et ingénieur ItOps sur la mission BNP Paribas, il a évolué en plus de 9 ans du développement Java à l’infrastructure cloud, et construit aujourd’hui des plateformes IA sécurisées sur Azure qui tournent en production.">Ayoub is a Cloud AI / DevOps engineer who leads teams and ships what he designs. Squad Leader at Neurones IT and ItOps engineer on the BNP Paribas mission, he has gone from Java development to cloud infrastructure in 9+ years, and now builds secure AI platforms on Azure that run in production.</p>
@@ -255,7 +298,7 @@ nav a.on{color:var(--acc)}
 <div class="cert"><span class="y">2019</span><span data-fr="Licence professionnelle (Bac+3) Développement JAVA/.NET">Professional Bachelor’s (Bac+3) in JAVA/.NET Development</span></div>
 <div class="cert"><span class="y">🌍</span><span data-fr="Anglais : courant · Français : courant">English: fluent · French: fluent</span></div></div></div></section>
 
-<section id="stack"><div class="kicker">Stack</div><h2>Toolkit</h2><br>
+<section id="stack"><div class="kicker">Stack</div><h2>Toolkit</h2><p class="sub" data-fr="Touchez un outil pour voir où je l’ai utilisé dans mon parcours.">Tap any tool to see where I’ve used it across my experience.</p>
 <div class="grid">
 <div class="card sk"><h3>Cloud</h3><div class="tags"><span class="tag">Azure</span><span class="tag">AWS</span><span class="tag">IBM Cloud</span><span class="tag">Kubernetes</span><span class="tag">AKS</span></div></div>
 <div class="card sk"><h3>IaC &amp; CI/CD</h3><div class="tags"><span class="tag">Terraform</span><span class="tag">Ansible</span><span class="tag">Argo CD</span><span class="tag">Azure DevOps</span><span class="tag">GitLab CI</span><span class="tag">Jenkins</span></div></div>
@@ -274,13 +317,17 @@ nav a.on{color:var(--acc)}
 <span class="chip"><i></i><span data-fr="Disponible pour échanger">Open to talk</span></span>
 <h2 data-fr="Parlons de votre projet">Let’s talk about your project</h2>
 <p class="sub" data-fr="Cloud, DevOps ou infrastructure IA : dites-moi ce que vous voulez livrer, voyons comment je peux vous aider.">Cloud, DevOps or AI infrastructure: tell me what you want to ship and let’s see how I can help.</p>
-<a class="btn cv-link" href="CV_Ayoub_HAD_EN.pdf" download data-fr="Cliquer ici pour télécharger mon CV">Click here to download CV</a></div>
+<a class="btn cv-link" href="CV_Ayoub_HAD_EN.pdf" download data-fr="Cliquer ici pour télécharger mon CV">Click here to download CV</a><button type="button" class="btn o vc" data-fr="Enregistrer le contact">Save contact</button></div>
 <div class="ct-r">
 <div class="clink"><a class="cl-a" href="mailto:ayoub0had@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="cl-t"><small data-fr="E-mail">Email</small><b>ayoub0had@gmail.com</b></span></a><button type="button" class="cp" data-fr="Copier">Copy</button></div>
 <div class="clink"><a class="cl-a" href="tel:+33751215353"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="cl-t"><small data-fr="Téléphone">Phone</small><b>+33 7 51 21 53 53</b></span></a></div>
+<div class="clink"><a class="cl-a" href="https://www.linkedin.com/in/ayoub-had-1b92b0145/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg><span class="cl-t"><small>LinkedIn</small><b>ayoub-had</b></span></a></div>
 <div class="clink"><div class="cl-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="cl-t"><small data-fr="Localisation">Location</small><b>Bois-Colombes, France</b></span></div></div>
+<details class="msg"><summary data-fr="Écrire un message">Write a message</summary>
+<form id="mf"><input name="n" autocomplete="name" required><input name="e" type="email" autocomplete="email" required><textarea name="m" rows="4" required></textarea><button class="btn" type="submit" data-fr="Préparer l’e-mail">Open in email</button><small data-fr="S’ouvre dans votre application de messagerie.">Opens in your email app.</small></form></details>
 </div></div></section>
 </main>
+<div class="flt" hidden role="status"><span id="fl"></span><button class="fx" data-fr="Effacer">Clear</button></div><button class="up" aria-label="Back to top">↑</button>
 <footer>© 2026 Ayoub HAD · <span data-fr="Fait avec soin, en HTML pur">Handcrafted in plain HTML</span></footer>
 
 <script>
@@ -355,7 +402,7 @@ function count(b,delay){
 }
 
 /* reveal on scroll */
-var els=[].slice.call(document.querySelectorAll('.stat,.grid .card,.job,.two .card,details,.contact,.clink,.path li,section>.kicker,section>h2,section>.sub')),cnt=new Map(),tl=document.querySelector('.tl'),pt=document.querySelector('.path');
+var els=[].slice.call(document.querySelectorAll('.stat,.clients,.grid .card,.job,.two .card,details,.contact,.clink,.path li,section>.kicker,section>h2,section>.sub')),cnt=new Map(),tl=document.querySelector('.tl'),pt=document.querySelector('.path');
 els.forEach(function(e){
  var p=e.parentNode,n=cnt.get(p)||0;cnt.set(p,n+1);
  e.classList.add('rv');
@@ -411,6 +458,84 @@ if(cp)cp.addEventListener('click',function(){
  function fb(){var x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove();done()}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb();
 });
+})();
+</script>
+<script>
+(function(){
+var d=document,r=d.documentElement,fr=function(){return r.lang==='fr'};
+/* light / dark toggle, remembered */
+var tg=d.querySelector('.tg'),mq=matchMedia('(prefers-color-scheme:dark)');
+function dark(){var t=r.getAttribute('data-theme');return t?t==='dark':mq.matches}
+function theme(t){r.setAttribute('data-theme',t);var m=d.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#070d1a':'#f4f7fb';try{localStorage.setItem('theme',t)}catch(e){}}
+try{var s=localStorage.getItem('theme');if(s)theme(s)}catch(e){}
+tg.onclick=function(){theme(dark()?'light':'dark')};
+/* mobile menu */
+var nav=d.querySelector('nav'),mb=d.querySelector('.mb');
+function shut(){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}
+mb.onclick=function(){mb.setAttribute('aria-expanded',nav.classList.toggle('open'))};
+nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',shut)});
+/* skill filter: tap a tool, see the roles that used it */
+var tags=[].slice.call(d.querySelectorAll('.sk .tag')),jobs=[].slice.call(d.querySelectorAll('.job')),box=d.querySelector('.flt'),msg=d.getElementById('fl');
+function apply(tag){
+ var same=tag&&tag.classList.contains('sel');
+ tags.forEach(function(x){x.classList.remove('sel');x.setAttribute('aria-pressed','false')});
+ if(!tag||same){jobs.forEach(function(j){j.classList.remove('dim')});box.hidden=true;return}
+ tag.classList.add('sel');tag.setAttribute('aria-pressed','true');
+ var q=tag.textContent.toLowerCase(),n=0;
+ jobs.forEach(function(j){var h=j.textContent.toLowerCase().indexOf(q)>-1;j.classList.toggle('dim',!h);if(h)n++});
+ var f=fr();
+ msg.innerHTML=(f?'Expérience avec ':'Experience with ')+'<b>'+tag.textContent+'</b> · '+(n?n+(f?' poste':' role')+(n>1?'s':'')+' — <a href="#work">'+(f?'voir':'view')+'</a>':(f?'pas lié à un poste précis':'not tied to a specific role'));
+ box.hidden=false;
+}
+tags.forEach(function(t){
+ t.setAttribute('role','button');t.tabIndex=0;t.setAttribute('aria-pressed','false');
+ t.addEventListener('click',function(){apply(t)});
+ t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();apply(t)}});
+});
+d.querySelector('.fx').onclick=function(){apply(null)};
+d.addEventListener('keydown',function(e){if(e.key==='Escape'){apply(null);shut()}});
+/* back to top */
+var up=d.querySelector('.up');
+addEventListener('scroll',function(){up.classList.toggle('on',scrollY>700)},{passive:true});
+up.onclick=function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+})();
+</script>
+<script>
+(function(){
+var d=document,r=d.documentElement,fr=function(){return r.lang==='fr'};
+/* role durations, computed from the dates */
+var U={en:['yr','yrs','mo','mos'],fr:['an','ans','mois','mois']};
+function dur(){
+ var L=fr()?U.fr:U.en,now=new Date();
+ d.querySelectorAll('.job .when').forEach(function(w){
+  var m=w.textContent.match(/\d{2}\/\d{4}/g);if(!m)return;
+  var a=m[0].split('/'),b=m[1]&&m[1].split('/');
+  var n=Math.max((b?+b[1]*12+ +b[0]:now.getFullYear()*12+now.getMonth()+1)-(+a[1]*12+ +a[0])+1,1),y=Math.floor(n/12),o=n%12,t=[];
+  if(y)t.push(y+' '+(y>1?L[1]:L[0]));
+  if(o)t.push(o+' '+(o>1?L[3]:L[2]));
+  var x=w.querySelector('.dur');if(!x){x=d.createElement('span');x.className='dur';w.appendChild(x)}
+  x.textContent='· '+t.join(' ');
+ });
+}
+/* form labels follow the language */
+var F=d.getElementById('mf'),P={n:['Your name','Votre nom'],e:['Your email','Votre e-mail'],m:['What would you like to build?','Quel est votre projet ?']};
+function ph(){var i=fr()?1:0;Object.keys(P).forEach(function(k){var x=F.elements[k];x.placeholder=P[k][i];x.setAttribute('aria-label',P[k][i])})}
+function sync(){dur();ph()}
+sync();
+new MutationObserver(sync).observe(r,{attributes:true,attributeFilter:['lang']});
+/* message form: opens a ready-to-send email */
+F.addEventListener('submit',function(ev){
+ ev.preventDefault();
+ var n=F.elements.n.value.trim(),e=F.elements.e.value.trim(),m=F.elements.m.value.trim();
+ location.href='mailto:ayoub0had@gmail.com?subject='+encodeURIComponent((fr()?'Prise de contact — ':'Enquiry — ')+n)+'&body='+encodeURIComponent(m+'\n\n— '+n+'\n'+e);
+});
+/* save contact as .vcf */
+d.querySelector('.vc').onclick=function(){
+ var v=['BEGIN:VCARD','VERSION:3.0','FN:Ayoub HAD','N:HAD;Ayoub;;;','TITLE:Squad Leader & Cloud AI / DevOps Engineer','ORG:Neurones IT','TEL;TYPE=CELL:+33751215353','EMAIL:ayoub0had@gmail.com','URL:https://ayoubhad.fr/','URL:https://www.linkedin.com/in/ayoub-had-1b92b0145/','ADR:;;;Bois-Colombes;;;France','END:VCARD'].join('\r\n');
+ var u=URL.createObjectURL(new Blob([v],{type:'text/vcard'})),a=d.createElement('a');
+ a.href=u;a.download='Ayoub_HAD.vcf';d.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(u)},1000);
+};
 })();
 </script>
 </body></html>
