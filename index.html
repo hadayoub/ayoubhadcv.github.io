@@ -229,6 +229,105 @@ button.btn{font:inherit;font-weight:700;cursor:pointer}
 .msg textarea{resize:vertical;min-height:96px}
 .msg .btn{border:0;justify-self:start;margin:0}
 .msg small{color:var(--mut)}
+
+/* ---- v4: assistant ---- */
+.up{right:auto;left:16px}
+.cb-l{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:#04121f;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 26px -10px rgba(0,0,0,.6)}
+.cb-l svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cb{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9;width:min(370px,calc(100vw - 32px));height:min(520px,calc(100dvh - 130px));display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.65);overflow:hidden}
+.cb[hidden]{display:none}
+.cb .cb-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.cb .cb-h span{flex:1;display:grid}
+.cb .cb-h small{color:var(--mut);font-size:.74rem}
+.cb-x{border:0;background:none;color:var(--mut);font-size:1.4rem;line-height:1;cursor:pointer}
+.cb-m{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cb-m p{margin:0;max-width:88%;padding:9px 12px;border-radius:12px;font-size:.9rem;line-height:1.45;border:1px solid var(--line)}
+.cb-m .b a{color:var(--acc)}
+.cb-m .u{align-self:flex-end;background:var(--acc);color:#04121f;border-color:var(--acc)}
+.cb-q{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.cb-q button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:5px 11px;font-size:.78rem;cursor:pointer}
+.cb-q button:hover{border-color:var(--acc);color:var(--acc)}
+.cb-f{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.cb-f input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.cb-f input:focus{outline:none;border-color:var(--acc)}
+.cb-f button{border:0;border-radius:10px;background:var(--acc);color:#04121f;font-weight:700;padding:0 14px;cursor:pointer}
+@media(max-width:480px){.cb{right:8px;left:8px;width:auto}.flt{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+@media print{.cb,.cb-l{display:none!important}}
+
+/* ---- v5: chat motion + contact buttons ---- */
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:0px}
+.acts .btn{margin:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 22px;box-sizing:border-box;line-height:1.2}
+.acts .btn:before{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.cv-link{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m0 0l-4-4m4 4l4-4M4 21h16'/%3E%3C/svg%3E")}
+.vc{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='8.5' cy='7' r='4'/%3E%3Cpath d='M20 8v6M23 11h-6'/%3E%3C/svg%3E");transition:border-color .2s,color .2s,transform .2s}
+.vc:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
+.vc.ok{border-color:var(--acc);color:var(--acc)}
+@media(max-width:480px){.acts .btn{flex:1 1 100%}}
+.cb{padding:0!important;margin:0!important;max-width:none;border-width:1px;opacity:0;transform:translateY(14px) scale(.96);transform-origin:bottom right;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1)}
+.cb.in{opacity:1;transform:none}
+.cb .cb-h b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;margin-right:8px;animation:cbp 2s infinite}
+.cb-l{transition:transform .2s}.cb-l:hover{transform:scale(1.08)}
+.cb-l:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);animation:cbr 2.6s ease-out infinite;pointer-events:none}
+.cb-l.open:before{display:none}
+.cb-l svg{transition:transform .3s}.cb-l .x,.cb-l.open .c{display:none}.cb-l.open .x{display:block}
+.cb-m p{animation:cbin .3s cubic-bezier(.2,.8,.2,1) both}
+.cb-m .u{animation-name:cbin2}
+.cb-m .ln{animation:cbf .4s ease both}
+.cb-q button{animation:cbin .35s both}
+.typ i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mut);margin:3px 2px;animation:cbd 1s infinite ease-in-out}
+.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+.cb-t{position:fixed;right:76px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:9;max-width:calc(100vw - 96px);display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:9px 6px 9px 14px;font-size:.86rem;box-shadow:0 14px 30px -14px rgba(0,0,0,.55);cursor:pointer;opacity:0;transform:translateX(12px);transition:opacity .25s,transform .25s}
+.cb-t.on{opacity:1;transform:none}.cb-t[hidden]{display:none}
+.cb-t button{border:0;background:none;color:var(--mut);font-size:1.15rem;line-height:1;cursor:pointer;padding:0 6px}
+@keyframes cbin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cbin2{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes cbf{from{opacity:0}to{opacity:1}}
+@keyframes cbd{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-5px);opacity:1}}
+@keyframes cbr{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.7);opacity:0}}
+@keyframes cbp{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}50%{box-shadow:0 0 0 5px rgba(52,211,153,0)}}
+@media(prefers-reduced-motion:reduce){.cb,.cb-t,.cb-l,.cb-l svg,.cb-m p,.cb-m .ln,.cb-q button,.typ i,.cb-l:before,.cb .cb-h b:before{animation:none!important;transition:none!important}}
+
+/* ---- v6: robot avatar ---- */
+.rbt{display:block;animation:rbf 3.2s ease-in-out infinite}
+.rb-e{transform-box:fill-box;transform-origin:center;animation:rbb 4.6s infinite}
+.rb-l{animation:rbg 1.8s ease-in-out infinite}
+@keyframes rbf{50%{transform:translateY(-1.5px)}}
+@keyframes rbb{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes rbg{50%{opacity:.3}}
+.cb-av{width:42px;height:42px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:end center;background:color-mix(in srgb,var(--acc) 16%,var(--card));border:1px solid var(--line)}
+.cb-av .rbt{width:40px;height:40px}
+.cb-l{background:var(--card);border:2px solid var(--acc);color:var(--acc);overflow:hidden;place-items:end center}
+.cb-l svg.rbt{width:42px;height:42px;stroke:none}
+.cb-l .x{align-self:center}
+.cb-m p.b{margin-left:36px;position:relative}
+.cb-m p.b:before{content:"";position:absolute;left:-36px;bottom:0;width:30px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 aria-hidden=%22true%22%3E%3Cdefs%3E%0A%3ClinearGradient id=%22hm%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22/%3E%3Cstop offset=%221%22 stop-color=%22%23bfd1e6%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient id=%22sm%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%232aa6e8%22/%3E%3Cstop offset=%221%22 stop-color=%22%230b5f8f%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient id=%22vm%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%231b2c4a%22/%3E%3Cstop offset=%221%22 stop-color=%22%23070d1a%22/%3E%3C/linearGradient%3E%0A%3CradialGradient id=%22om%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22/%3E%3Cstop offset=%221%22 stop-color=%22%232aa6e8%22/%3E%3C/radialGradient%3E%3C/defs%3E%0A%3Cline x1=%2232%22 y1=%227%22 x2=%2232%22 y2=%2211%22 stroke=%22%235b7390%22 stroke-width=%221.8%22 stroke-linecap=%22round%22/%3E%0A%3Ccircle cx=%2232%22 cy=%224.6%22 r=%223%22 fill=%22url%28%23om%29%22 stroke=%22%230b1424%22 stroke-width=%221%22/%3E%0A%3Crect x=%2210%22 y=%2218.5%22 width=%226%22 height=%2211%22 rx=%223%22 fill=%22%231593d6%22 stroke=%22%230b1424%22 stroke-width=%221.2%22/%3E%3Crect x=%2248%22 y=%2218.5%22 width=%226%22 height=%2211%22 rx=%223%22 fill=%22%231593d6%22 stroke=%22%230b1424%22 stroke-width=%221.2%22/%3E%0A%3Crect x=%2215%22 y=%2210.5%22 width=%2234%22 height=%2226%22 rx=%2210%22 fill=%22url%28%23hm%29%22 stroke=%22%230b1424%22 stroke-width=%221.8%22/%3E%0A%3Crect x=%2219.5%22 y=%2215%22 width=%2225%22 height=%2216.5%22 rx=%227.5%22 fill=%22url%28%23vm%29%22 stroke=%22none%22/%3E%0A%3Cpath d=%22M22 17.5q10-2.5 20 0%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.25%22 stroke-width=%221.2%22 stroke-linecap=%22round%22/%3E%0A%3Cg%3E%3Crect x=%2224.2%22 y=%2219.2%22 width=%225.4%22 height=%226.6%22 rx=%222.7%22 fill=%22%2338bdf8%22 stroke=%22none%22/%3E%3Crect x=%2234.4%22 y=%2219.2%22 width=%225.4%22 height=%226.6%22 rx=%222.7%22 fill=%22%2338bdf8%22 stroke=%22none%22/%3E%3Ccircle cx=%2226.1%22 cy=%2221.2%22 r=%221%22 fill=%22%23fff%22 stroke=%22none%22/%3E%3Ccircle cx=%2236.3%22 cy=%2221.2%22 r=%221%22 fill=%22%23fff%22 stroke=%22none%22/%3E%3C/g%3E%0A%3Cpath d=%22M29 28.2q3 2.3 6 0%22 fill=%22none%22 stroke=%22%2338bdf8%22 stroke-width=%221.4%22 stroke-linecap=%22round%22/%3E%0A%3Ccircle cx=%2222.4%22 cy=%2227.4%22 r=%221.6%22 fill=%22%23f472b6%22 fill-opacity=%22.6%22 stroke=%22none%22/%3E%3Ccircle cx=%2241.6%22 cy=%2227.4%22 r=%221.6%22 fill=%22%23f472b6%22 fill-opacity=%22.6%22 stroke=%22none%22/%3E%0A%3Crect x=%2228.5%22 y=%2236%22 width=%227%22 height=%223.5%22 fill=%22%235b7390%22 stroke=%22none%22/%3E%0A%3Ccircle cx=%2216%22 cy=%2255.3%22 r=%222.6%22 fill=%22%23cfdceb%22 stroke=%22%230b1424%22 stroke-width=%221.2%22/%3E%0A%3Cg%3E%3Cline x1=%2247.6%22 y1=%2252%22 x2=%2248.4%22 y2=%2256.4%22 stroke=%22%230b1424%22 stroke-width=%223.6%22 stroke-linecap=%22round%22/%3E%3Cline x1=%2247.6%22 y1=%2252%22 x2=%2248.4%22 y2=%2256.4%22 stroke=%22%23cfdceb%22 stroke-width=%221.8%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2248.7%22 cy=%2257.4%22 r=%222.7%22 fill=%22%23cfdceb%22 stroke=%22%230b1424%22 stroke-width=%221.2%22/%3E%3C/g%3E%0A%3Cpath d=%22M25 39L14.5 43.5L17.5 52.5L23 50.3V63H41V50.3L46.5 52.5L49.5 43.5L39 39Q32 44.5 25 39Z%22 fill=%22url%28%23sm%29%22 stroke=%22%230b1424%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%0A%3Cpath d=%22M26.5 39.6Q32 44 37.5 39.6%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.6%22 stroke-width=%221.1%22 stroke-linecap=%22round%22/%3E%0A%3Crect x=%2224%22 y=%2249.2%22 width=%2216%22 height=%229.2%22 rx=%222.6%22 fill=%22%230b1424%22 stroke=%22none%22/%3E%0A%3Ctext x=%2232%22 y=%2255.9%22 text-anchor=%22middle%22 font-family=%22ui-monospace%2CMenlo%2CConsolas%2Cmonospace%22 font-weight=%22700%22 font-size=%226.6%22 fill=%22%2338bdf8%22 stroke=%22none%22%3EAH/%3C/text%3E%3C/svg%3E") center bottom/contain no-repeat}
+@media(prefers-reduced-motion:reduce){.rbt,.rb-e,.rb-l{animation:none!important}}
+
+/* ---- v7: livelier robot + invitations ---- */
+.rb-w{transform-origin:47.6px 52px;animation:rbw 7s infinite}
+@keyframes rbw{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-150deg)}78%{transform:rotate(-118deg)}82%{transform:rotate(-150deg)}86%{transform:rotate(-118deg)}90%{transform:rotate(-150deg)}95%{transform:rotate(0)}}
+@keyframes rbw2{0%,100%{transform:rotate(-150deg)}50%{transform:rotate(-116deg)}}
+@keyframes cbhop{0%,100%{transform:translateY(0)}30%{transform:translateY(-7px)}60%{transform:translateY(0)}}
+.cb-l.hi{animation:cbhop 1.3s ease-in-out infinite}
+.cb-l.hi .rb-w{animation:rbw2 .7s ease-in-out infinite}
+.cb-av .rbt{width:42px;height:42px}
+.cb-t .tm{display:inline-block;min-height:1.25em;line-height:1.25em}
+.cb-t .typ i{margin:5px 2px}
+.cb-t{padding:10px 8px 10px 14px}
+@media(prefers-reduced-motion:reduce){.rb-w,.cb-l.hi,.cb-l.hi .rb-w{animation:none!important}}
+
+/* ---- v8: two robot pop-ups ---- */
+.cb-tw{position:fixed;right:76px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:calc(100vw - 96px);pointer-events:none}
+.cb-tw .cb-t{position:static;max-width:100%;visibility:hidden;opacity:0;transform:scale(.6) translateY(10px);transform-origin:bottom right;pointer-events:none;transition:opacity .25s,transform .38s cubic-bezier(.34,1.56,.64,1),visibility 0s .4s}
+.cb-tw .cb-t.on{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition-delay:0s}
+.cb-tw .t1{border-radius:14px}
+.cb-tw .t2{flex-direction:column;align-items:flex-start;gap:0}
+.cb-t .tq{display:none}
+.cb-t.q .tq{display:flex;gap:6px;margin-top:9px}
+.tq button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:4px 13px;font-size:.78rem;cursor:pointer}
+.tq .ty{background:var(--acc);border-color:var(--acc);color:#04121f;font-weight:700}
+.tq button:hover{filter:brightness(1.08)}
+@media(max-width:480px){.cb-tw{right:68px}}
 </style></head><body>
 <a class="skip" href="#about" data-fr="Aller au contenu">Skip to content</a>
 <nav><div class="wrap"><b class="mono">AH/</b><a href="#about" data-fr="À propos">About</a><a href="#services" data-fr="Expertise">Expertise</a><a href="#work" data-fr="Parcours">Experience</a><a href="#certs" data-fr="Certifications">Certifications</a><a href="#stack">Stack</a><a href="#contact">Contact</a><div class="lang"><button id="bEN" class="on">EN</button><button id="bFR">FR</button></div><button class="tg" aria-label="Toggle light / dark theme" title="Light / dark">◐</button><button class="mb" aria-label="Menu" aria-expanded="false">☰</button></div></nav>
@@ -317,7 +416,7 @@ button.btn{font:inherit;font-weight:700;cursor:pointer}
 <span class="chip"><i></i><span data-fr="Disponible pour échanger">Open to talk</span></span>
 <h2 data-fr="Parlons de votre projet">Let’s talk about your project</h2>
 <p class="sub" data-fr="Cloud, DevOps ou infrastructure IA : dites-moi ce que vous voulez livrer, voyons comment je peux vous aider.">Cloud, DevOps or AI infrastructure: tell me what you want to ship and let’s see how I can help.</p>
-<a class="btn cv-link" href="CV_Ayoub_HAD_EN.pdf" download data-fr="Cliquer ici pour télécharger mon CV">Click here to download CV</a><button type="button" class="btn o vc" data-fr="Enregistrer le contact">Save contact</button></div>
+<div class="acts"><a class="btn cv-link" href="CV_Ayoub_HAD_EN.pdf" download data-fr="Cliquer ici pour télécharger mon CV">Click here to download CV</a><button type="button" class="btn o vc" data-fr="Enregistrer le contact">Save contact</button></div></div>
 <div class="ct-r">
 <div class="clink"><a class="cl-a" href="mailto:ayoub0had@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="cl-t"><small data-fr="E-mail">Email</small><b>ayoub0had@gmail.com</b></span></a><button type="button" class="cp" data-fr="Copier">Copy</button></div>
 <div class="clink"><a class="cl-a" href="tel:+33751215353"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="cl-t"><small data-fr="Téléphone">Phone</small><b>+33 7 51 21 53 53</b></span></a></div>
@@ -328,7 +427,50 @@ button.btn{font:inherit;font-weight:700;cursor:pointer}
 </div></div></section>
 </main>
 <div class="flt" hidden role="status"><span id="fl"></span><button class="fx" data-fr="Effacer">Clear</button></div><button class="up" aria-label="Back to top">↑</button>
-<footer>© 2026 Ayoub HAD · <span data-fr="Fait avec soin, en HTML pur">Handcrafted in plain HTML</span></footer>
+<div class="cb-tw"><div class="cb-t t1" role="note"><span class="tm"></span></div><div class="cb-t t2" role="note"><span class="tm"></span><span class="tq"><button type="button" class="ty"></button><button type="button" class="tn"></button></span></div></div>
+<button class="cb-l" aria-label="Chat assistant" aria-expanded="false"><svg class="rbt c" viewBox="0 0 64 64" aria-hidden="true"><defs>
+<linearGradient id="hL1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bfd1e6"/></linearGradient>
+<linearGradient id="sL1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--acc) 60%,#031018)"/></linearGradient>
+<linearGradient id="vL1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2c4a"/><stop offset="1" stop-color="#070d1a"/></linearGradient>
+<radialGradient id="oL1"><stop offset="0" stop-color="#fff"/><stop offset="1" style="stop-color:var(--acc)"/></radialGradient></defs>
+<line x1="32" y1="7" x2="32" y2="11" stroke="#5b7390" stroke-width="1.8" stroke-linecap="round"/>
+<circle class="rb-l" cx="32" cy="4.6" r="3" fill="url(#oL1)" stroke="#0b1424" stroke-width="1"/>
+<rect x="10" y="18.5" width="6" height="11" rx="3" style="fill:var(--acc)" stroke="#0b1424" stroke-width="1.2"/><rect x="48" y="18.5" width="6" height="11" rx="3" style="fill:var(--acc)" stroke="#0b1424" stroke-width="1.2"/>
+<rect x="15" y="10.5" width="34" height="26" rx="10" fill="url(#hL1)" stroke="#0b1424" stroke-width="1.8"/>
+<rect x="19.5" y="15" width="25" height="16.5" rx="7.5" fill="url(#vL1)" stroke="none"/>
+<path d="M22 17.5q10-2.5 20 0" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.2" stroke-linecap="round"/>
+<g class="rb-e"><rect x="24.2" y="19.2" width="5.4" height="6.6" rx="2.7" fill="#38bdf8" stroke="none"/><rect x="34.4" y="19.2" width="5.4" height="6.6" rx="2.7" fill="#38bdf8" stroke="none"/><circle cx="26.1" cy="21.2" r="1" fill="#fff" stroke="none"/><circle cx="36.3" cy="21.2" r="1" fill="#fff" stroke="none"/></g>
+<path d="M29 28.2q3 2.3 6 0" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="22.4" cy="27.4" r="1.6" fill="#f472b6" fill-opacity=".6" stroke="none"/><circle cx="41.6" cy="27.4" r="1.6" fill="#f472b6" fill-opacity=".6" stroke="none"/>
+<rect x="28.5" y="36" width="7" height="3.5" fill="#5b7390" stroke="none"/>
+<circle cx="16" cy="55.3" r="2.6" fill="#cfdceb" stroke="#0b1424" stroke-width="1.2"/>
+<g class="rb-w"><line x1="47.6" y1="52" x2="48.4" y2="56.4" stroke="#0b1424" stroke-width="3.6" stroke-linecap="round"/><line x1="47.6" y1="52" x2="48.4" y2="56.4" stroke="#cfdceb" stroke-width="1.8" stroke-linecap="round"/><circle cx="48.7" cy="57.4" r="2.7" fill="#cfdceb" stroke="#0b1424" stroke-width="1.2"/></g>
+<path d="M25 39L14.5 43.5L17.5 52.5L23 50.3V63H41V50.3L46.5 52.5L49.5 43.5L39 39Q32 44.5 25 39Z" fill="url(#sL1)" stroke="#0b1424" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M26.5 39.6Q32 44 37.5 39.6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="49.2" width="16" height="9.2" rx="2.6" fill="#0b1424" stroke="none"/>
+<text x="32" y="55.9" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="6.6" fill="#38bdf8" stroke="none">AH/</text></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<section class="cb" hidden role="dialog" aria-label="Assistant"><div class="cb-h"><div class="cb-av"><svg class="rbt" viewBox="0 0 64 64" aria-hidden="true"><defs>
+<linearGradient id="hL2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bfd1e6"/></linearGradient>
+<linearGradient id="sL2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--acc) 60%,#031018)"/></linearGradient>
+<linearGradient id="vL2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2c4a"/><stop offset="1" stop-color="#070d1a"/></linearGradient>
+<radialGradient id="oL2"><stop offset="0" stop-color="#fff"/><stop offset="1" style="stop-color:var(--acc)"/></radialGradient></defs>
+<line x1="32" y1="7" x2="32" y2="11" stroke="#5b7390" stroke-width="1.8" stroke-linecap="round"/>
+<circle class="rb-l" cx="32" cy="4.6" r="3" fill="url(#oL2)" stroke="#0b1424" stroke-width="1"/>
+<rect x="10" y="18.5" width="6" height="11" rx="3" style="fill:var(--acc)" stroke="#0b1424" stroke-width="1.2"/><rect x="48" y="18.5" width="6" height="11" rx="3" style="fill:var(--acc)" stroke="#0b1424" stroke-width="1.2"/>
+<rect x="15" y="10.5" width="34" height="26" rx="10" fill="url(#hL2)" stroke="#0b1424" stroke-width="1.8"/>
+<rect x="19.5" y="15" width="25" height="16.5" rx="7.5" fill="url(#vL2)" stroke="none"/>
+<path d="M22 17.5q10-2.5 20 0" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.2" stroke-linecap="round"/>
+<g class="rb-e"><rect x="24.2" y="19.2" width="5.4" height="6.6" rx="2.7" fill="#38bdf8" stroke="none"/><rect x="34.4" y="19.2" width="5.4" height="6.6" rx="2.7" fill="#38bdf8" stroke="none"/><circle cx="26.1" cy="21.2" r="1" fill="#fff" stroke="none"/><circle cx="36.3" cy="21.2" r="1" fill="#fff" stroke="none"/></g>
+<path d="M29 28.2q3 2.3 6 0" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="22.4" cy="27.4" r="1.6" fill="#f472b6" fill-opacity=".6" stroke="none"/><circle cx="41.6" cy="27.4" r="1.6" fill="#f472b6" fill-opacity=".6" stroke="none"/>
+<rect x="28.5" y="36" width="7" height="3.5" fill="#5b7390" stroke="none"/>
+<circle cx="16" cy="55.3" r="2.6" fill="#cfdceb" stroke="#0b1424" stroke-width="1.2"/>
+<g class="rb-w"><line x1="47.6" y1="52" x2="48.4" y2="56.4" stroke="#0b1424" stroke-width="3.6" stroke-linecap="round"/><line x1="47.6" y1="52" x2="48.4" y2="56.4" stroke="#cfdceb" stroke-width="1.8" stroke-linecap="round"/><circle cx="48.7" cy="57.4" r="2.7" fill="#cfdceb" stroke="#0b1424" stroke-width="1.2"/></g>
+<path d="M25 39L14.5 43.5L17.5 52.5L23 50.3V63H41V50.3L46.5 52.5L49.5 43.5L39 39Q32 44.5 25 39Z" fill="url(#sL2)" stroke="#0b1424" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M26.5 39.6Q32 44 37.5 39.6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="49.2" width="16" height="9.2" rx="2.6" fill="#0b1424" stroke="none"/>
+<text x="32" y="55.9" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="700" font-size="6.6" fill="#38bdf8" stroke="none">AH/</text></svg></div><span><b data-fr="Assistant d’Ayoub">Ayoub’s assistant</b><small data-fr="Assistant automatique, ne remplace pas un échange direct">Automated assistant, not a substitute for a direct chat</small></span><button class="cb-x" aria-label="Close">×</button></div><div class="cb-m" aria-live="polite"></div><div class="cb-q"></div><form class="cb-f"><input maxlength="300" autocomplete="off"><button type="submit">→</button></form></section>
+
 
 <script>
 (function(){
@@ -535,7 +677,117 @@ d.querySelector('.vc').onclick=function(){
  var u=URL.createObjectURL(new Blob([v],{type:'text/vcard'})),a=d.createElement('a');
  a.href=u;a.download='Ayoub_HAD.vcf';d.body.appendChild(a);a.click();a.remove();
  setTimeout(function(){URL.revokeObjectURL(u)},1000);
+ var vb=d.querySelector('.vc'),h0=vb.innerHTML;vb.classList.add('ok');vb.textContent=fr()?'Enregistré ✓':'Saved ✓';setTimeout(function(){vb.classList.remove('ok');vb.innerHTML=fr()?(vb.dataset.fr||h0):h0},2200);
 };
+})();
+</script>
+<script>
+(function(){
+var ENDPOINT='';/* set to your proxy URL (see chat-worker.js) to enable live AI answers */
+var d=document,r=d.documentElement,fr=function(){return r.lang==='fr'};
+var L=d.querySelector('.cb-l'),B=d.querySelector('.cb'),M=d.querySelector('.cb-m'),Q=d.querySelector('.cb-q'),F=d.querySelector('.cb-f'),I=F.querySelector('input'),hist=[],opened=false;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function t(en,f){return fr()?f:en}
+function add(cls,h){var p=d.createElement('p');p.className=cls;p.innerHTML=h;M.appendChild(p);M.scrollTop=M.scrollHeight;return p}
+function jobs(){return[].slice.call(d.querySelectorAll('.job')).map(function(j){var g=function(q){var e=j.querySelector(q);return e?e.textContent.trim():''},a=function(q){return[].slice.call(j.querySelectorAll(q)).map(function(e){return e.textContent.trim()})};return{w:g('.when'),t:g('h3'),c:g('.co'),x:j.textContent.toLowerCase(),now:j.classList.contains('now'),b:a('li'),g:a('.tags .tag')}})}
+function line(j){return '• <b>'+esc(j.t)+'</b> — '+esc(j.c)+' ('+esc(j.w.replace('·',' ·').replace(/\s+/g,' '))+')'}
+function sec(id,en,f){return '<a href="#'+id+'" data-go>'+t(en,f)+'</a>'}
+var ctx={job:null},lastN;
+var STOP=/^(an?|the|of|to|in|on|at|is|are|do|does|did|he|his|him|has|have|what|which|who|how|and|or|for|with|about|me|you|your|can|tell|please|il|elle|le|la|les|un|une|des|de|du|et|ou|en|au|aux|est|sont|ce|ces|que|qui|quoi|quel|quels|quelle|pour|avec|sur|dans|par|moi|vous|votre|son|sa|ses|peux|peut|ayoub)$/;
+function norm(v){return v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function toks(v){return norm(v).split(/[^a-z0-9+#]+/).filter(function(w){return w.length>1&&!STOP.test(w)})}
+function lev(a,b){var p=[],i,j,q;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){q=[i];for(j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]}
+function re(v){return new RegExp('(^|[^a-z0-9])'+v.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+'([^a-z0-9]|$)')}
+function R(h,n){return{h:h,n:n}}
+function jobHtml(j,all){return '<b>'+esc(j.t)+'</b> — '+esc(j.c)+' ('+esc(j.w.replace('·',' ·').replace(/\s+/g,' '))+')<br>'+j.b.slice(0,all?9:3).map(function(b){return '• '+esc(b)}).join('<br>')+(j.g.length?'<br><i>'+t('Tools','Outils')+' : '+esc(j.g.join(', '))+'</i>':'')}
+function chunks(J){var o=[],x=function(e,tt,id){return{t:tt,x:e.textContent.replace(/\s+/g,' ').trim(),id:id}};
+ d.querySelectorAll('#faq details').forEach(function(e){var s=e.querySelector('summary'),c=x(e,s?s.textContent.trim():'','faq');c.b=c.x.replace(c.t,'').trim();o.push(c)});
+ d.querySelectorAll('#services .card').forEach(function(e){var h=e.querySelector('h3'),c=x(e,h?h.textContent.trim():'','services');c.b=c.x.replace(c.t,'').trim();o.push(c)});
+ d.querySelectorAll('#about p').forEach(function(e){var c=x(e,'','about');c.b=c.x;o.push(c)});
+ J.forEach(function(j){j.b.forEach(function(b){o.push({t:j.t+' — '+j.c,b:b,x:j.t+' '+j.c+' '+b,id:'work'})})});
+ return o}
+function search(q,J){var C2=chunks(J),qt=toks(q).map(function(w){return w.slice(0,5)}),df={},N=C2.length;
+ C2.forEach(function(c){c.k={};toks(c.x).forEach(function(w){c.k[w.slice(0,5)]=1});toks(c.t).forEach(function(w){c.k['t'+w.slice(0,5)]=1});Object.keys(c.k).forEach(function(k){df[k]=(df[k]||0)+1})});
+ C2.forEach(function(c){c.s=0;qt.forEach(function(w){if(c.k[w])c.s+=Math.log(1+N/df[w]);if(c.k['t'+w])c.s+=Math.log(1+N/(df['t'+w]||1))})});
+ C2.sort(function(a,b){return b.s-a.s});return(C2[0]&&C2[0].s>=1.2)?C2.filter(function(c,i){return i<2&&c.s>=C2[0].s*.7}):[]}
+function local(q){
+ var x=norm(q).replace(/\bk8s\b/g,'kubernetes').replace(/\btf\b/g,'terraform'),J=jobs(),qt=toks(x);
+ var tags=[],seen={};[].slice.call(d.querySelectorAll('.sk .tag')).forEach(function(e){var n=e.textContent.trim();if(n.length>1&&!seen[n]){seen[n]=1;tags.push(n)}});
+ var yrs=function(){var m=[];J.forEach(function(j){var a=j.w.match(/\d{2}\/\d{4}/);if(a)m.push(+a[0].slice(3)*12+ +a[0].slice(0,2))});var n=new Date(),k=Math.floor((n.getFullYear()*12+n.getMonth()+1-Math.min.apply(null,m))/12);return k};
+ var cos=[];J.forEach(function(j){if(cos.indexOf(j.c)<0)cos.push(j.c)});
+ /* small talk */
+ if(/^(hi|hello|hey|bonjour|salut|coucou|bonsoir)\b/.test(x))return R(t('Hello! Ask me about Ayoub’s experience, skills, certifications or how to reach him.','Bonjour ! Posez-moi vos questions sur l’expérience, les compétences, les certifications d’Ayoub ou la façon de le contacter.'),C);
+ if(/^(thanks|thank you|merci|great|super|parfait|perfect|ok\b|cool)/.test(x))return R(t('You’re welcome! Anything else?','Avec plaisir ! Autre chose ?'),C);
+ if(/^(bye|goodbye|au revoir|a bientot|a plus)/.test(x))return R(t('Goodbye, and thanks for visiting!','Au revoir et merci de votre visite !'),C);
+ if(/(who|what) are you|are you (an? )?(ai|bot|human|real|robot|ayoub)|qui es-tu|qui etes-vous|es-tu (un|une)|etes-vous (un|une)|vous etes (un|une)/.test(x))return R(t('I’m an automated assistant. I answer from the content of this website; I’m not Ayoub himself. For anything else, use the ','Je suis un assistant automatique. Je réponds à partir du contenu de ce site ; je ne suis pas Ayoub lui-même. Pour le reste, utilisez la ')+sec('contact','contact section','section contact')+'.',C);
+ /* aggregates */
+ if(/(how many|how long|how much).*(year|experience)|years? of experience|combien d.?(annee|ans)|annees d.?experience|depuis (quand|combien)/.test(x)){var ab0=d.querySelector('#about p'),cl=ab0&&ab0.textContent.match(/(\d+\+?)\s*(years|ans)/);return R((cl?t('Ayoub’s profile mentions '+cl[1]+' years of experience, including earlier Java development. ','Le profil d’Ayoub mentionne '+cl[1]+' ans d’expérience, dont les débuts en développement Java. '):'')+t('The roles detailed on this site cover about ','Les postes détaillés sur ce site couvrent environ ')+yrs()+t(' years across ',' ans chez ')+cos.length+t(' organizations: ',' organisations : ')+esc(cos.join(', '))+'. '+sec('work','Details','Détails'),[['Current role','Poste actuel','current role'],['Skills','Compétences','skills'],['Contact','Contact','contact']]);}
+ if(/compan|employer|client|entreprise|societe|where has he worked|ou a-t-il travaille/.test(x)&&!/contact/.test(x))return R(t('Organizations: ','Organisations : ')+esc(cos.join(', '))+'. '+sec('work','See the experience','Voir l’expérience'),C);
+ /* company / role */
+ var cm=cos.filter(function(c){var w=norm(c).split(/\s+/)[0];return w.length>=3&&re(w).test(x)});
+ if(cm.length){var mj=J.filter(function(j){return cm.indexOf(j.c)>-1});ctx.job=mj[0];return R(mj.slice(0,3).map(function(j){return jobHtml(j)}).join('<br><br>')+'<br>'+sec('work','Full timeline','Parcours complet'),[['Tools used there','Outils utilisés là','tools used there'],['More details','Plus de détails','more details'],['Other roles','Autres postes','experience']])}
+ /* tool / technology, typo tolerant */
+ var hit=null;tags.forEach(function(n){var nn=norm(n),ok=re(nn).test(x)||(nn.length>=5&&nn.indexOf(' ')<0&&qt.some(function(w){return w.length>=5&&lev(w,nn)<=1}));if(ok&&(!hit||n.length>hit.length))hit=n});
+ if(hit){var m=J.filter(function(j){return j.x.indexOf(hit.toLowerCase())>-1});if(m[0])ctx.job=m[0];
+  return R(m.length?'<b>'+esc(hit)+'</b> — '+m.length+t(m.length>1?' roles':' role',m.length>1?' postes':' poste')+' :<br>'+m.map(function(j){return '• <b>'+esc(j.t)+'</b> — '+esc(j.c)}).join('<br>')+'<br>'+sec('work','See the experience','Voir l’expérience'):'<b>'+esc(hit)+'</b> '+t('is part of the toolkit but not tied to a specific role. ','fait partie des outils maîtrisés sans être rattaché à un poste précis. ')+sec('stack','See the toolkit','Voir les outils'),[['Certifications','Certifications','certifications'],['Experience','Expérience','experience'],['Contact','Contact','contact']])}
+ /* follow-ups using memory */
+ if(ctx.job&&/(more|detail|plus|encore|en savoir)/.test(x)&&qt.length<4)return R(jobHtml(ctx.job,true),C);
+ if(ctx.job&&/(there|that role|ce poste|\bla\b)/.test(x)&&/(tool|stack|outil|techno|used|utilis)/.test(x))return R('<b>'+esc(ctx.job.c)+'</b> — '+t('tools: ','outils : ')+esc(ctx.job.g.join(', ')),[['More details','Plus de détails','more details'],['Other roles','Autres postes','experience']]);
+ /* topics */
+ if(/(who is|who.s|about (him|ayoub)|tell me about (him|ayoub)|qui est|presente|a propos d|parle.moi d)/.test(x)){var ab=d.querySelector('#about p'),cur=J.filter(function(j){return j.now})[0];return R((ab?esc(ab.textContent.replace(/\s+/g,' ').trim().slice(0,420)):'')+(cur?'<br><br>'+t('Currently: ','Actuellement : ')+'<br>'+line(cur):'')+'<br>'+sec('about','About','À propos'),C)}
+ if(/current|right now|actuel|aujourd|en ce moment|presently|poste actuel/.test(x)){var n=J.filter(function(j){return j.now});if(n.length){ctx.job=n[0];return R(t('Currently: ','Actuellement : ')+'<br>'+n.map(function(j){return jobHtml(j)}).join('<br><br>'),[['Tools used there','Outils utilisés là','tools used there'],['Other roles','Autres postes','experience']])}}
+ if(/experience|parcours|career|carriere|mission|poste|\bjob|worked|travaill/.test(x))return R(J.map(line).join('<br>')+'<br>'+sec('work','Full details','Détails complets'),[['How many years?','Combien d’années ?','how many years of experience'],['Skills','Compétences','skills'],['Contact','Contact','contact']]);
+ if(/skill|stack|tool|outil|competence|techno|\btech\b|\bknow/.test(x)){var g=[].slice.call(d.querySelectorAll('.sk')).map(function(c){var h=c.querySelector('h3');return '<b>'+esc(h?h.textContent:'')+'</b> : '+[].slice.call(c.querySelectorAll('.tag')).map(function(e){return esc(e.textContent)}).join(', ')});return R(g.join('<br>')+'<br>'+t('Ask about a specific tool to see where it was used.','Demandez un outil précis pour voir où il a été utilisé.'),[['Terraform','Terraform','terraform'],['Kubernetes','Kubernetes','kubernetes'],['Certifications','Certifications','certifications']])}
+ if(/cert|diplom|formation|training|degree|study|etude/.test(x))return R([].slice.call(d.querySelectorAll('.cert')).map(function(e){return '• '+esc(e.textContent.replace(/\s+/g,' ').trim().replace(/^(\d{4})\s*/,'$1 — '))}).join('<br>')+'<br>'+sec('certs','See certifications','Voir les certifications'),C);
+ if(/linkedin/.test(x))return R('<a href="https://www.linkedin.com/in/ayoub-had-1b92b0145/" target="_blank" rel="noopener noreferrer">LinkedIn</a>',C);
+ if(/contact|e-?mail|\bmail|phone|telephone|\bcall|appel|reach|joindre|message/.test(x))return R(t('Email: ayoub0had@gmail.com<br>Phone: +33 7 51 21 53 53<br>','E-mail : ayoub0had@gmail.com<br>Téléphone : +33 7 51 21 53 53<br>')+sec('contact','Open the contact section (form, vCard, LinkedIn)','Ouvrir la section contact (formulaire, vCard, LinkedIn)'),[['LinkedIn','LinkedIn','linkedin'],['Experience','Expérience','experience']]);
+ if(/\bcv\b|resume/.test(x))return R(t('The CV can be downloaded from the ','Le CV est téléchargeable dans la ')+sec('contact','contact section','section contact')+'.',C);
+ if(/where|located|location|\bou (habite|est|vit)|ville|city|based|localis/.test(x))return R(t('Based in Bois-Colombes, France (Paris area).','Basé à Bois-Colombes, en France (région parisienne).'),C);
+ if(/available|disponib|hire|recrut|freelance|\brate|tarif|price|prix|devis|quote|charge|cost|cout|combien/.test(x))return R(t('I can’t confirm availability or rates here. The best way is to send a message: ','Je ne peux pas confirmer disponibilités ni tarifs ici. Le plus simple est d’envoyer un message : ')+sec('contact','contact section','section contact')+'.',[['Contact','Contact','contact'],['Services','Services','services']]);
+ if(/^(services?|what (do|can) you offer|offre|propos)/.test(x)||/\bservices?\b/.test(x)){var sv=[].slice.call(d.querySelectorAll('#services .card h3')).map(function(e){return '• '+esc(e.textContent.trim())});if(sv.length)return R(t('Services offered:','Services proposés :')+'<br>'+sv.join('<br>')+'<br>'+sec('services','Details','Détails'),[['Contact','Contact','contact'],['Experience','Expérience','experience']])}
+ /* search the whole page */
+ var res=search(x,J);
+ if(res.length)return R(res.map(function(c){return(c.t?'<b>'+esc(c.t)+'</b><br>':'')+esc(c.b.length>380?c.b.slice(0,380)+'…':c.b)}).join('<br><br>')+'<br>'+sec(res[0].id,'See the section','Voir la section'),[['Contact','Contact','contact'],['Experience','Expérience','experience']]);
+ return R(t('I couldn’t find that on this site. Try one of the topics below, or write directly via the ','Je n’ai pas trouvé cela sur ce site. Essayez un des sujets ci-dessous, ou écrivez directement via la ')+sec('contact','contact section','section contact')+'.',C);
+}
+function detect(q){var x=norm(q),f=/\b(bonjour|salut|quel|quels|quelle|quelles|comment|pouvez|peux|parle|parlez|competences|combien|habite|travaille|merci|votre|vos|projet|disponible|depuis|etes|parcours|chez|ses|son)\b/.test(x),e=/\b(what|which|how|where|does|tell|hello|thanks|thank|your|his|who|are you|can you)\b/.test(x);return f&&!e?'fr':e&&!f?'en':null}
+async function ask(q){
+ q=q.trim();if(!q)return;add('u',esc(q));hist.push({role:'user',content:q});
+ var w=add('b typ','<i></i><i></i><i></i>'),a=null,nx=C,dl=detect(q);if(dl&&dl!==(fr()?'fr':'en')){d.getElementById(dl==='fr'?'bFR':'bEN').click();await new Promise(function(z){setTimeout(z,40)})}
+ if(ENDPOINT){try{var res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-8),lang:fr()?'fr':'en'})});if(res.ok){var j=await res.json();if(j.reply)a=esc(j.reply).replace(/\n/g,'<br>')}}catch(e){}}
+ if(a===null){var o=local(q);a=o.h;nx=o.n;await new Promise(function(z){setTimeout(z,450+Math.min(a.length,600))})}
+ w.className='b';w.innerHTML=a.split('<br>').map(function(l,i){return '<span class="ln" style="animation-delay:'+i*60+'ms">'+l+'</span>'}).join('<br>');chips(nx);M.scrollTop=M.scrollHeight;hist.push({role:'assistant',content:w.textContent});
+}
+var C=[['Experience','Expérience','experience'],['Skills','Compétences','skills'],['Certifications','Certifications','certifications'],['Contact','Contact','contact']];
+var lastN;function chips(n){n=n||lastN||C;lastN=n;Q.innerHTML='';n.forEach(function(c,i){var b=d.createElement('button');b.type='button';b.style.animationDelay=(i*70)+'ms';b.textContent=fr()?c[1]:c[0];b.onclick=function(){ask(c[2])};Q.appendChild(b)})}
+function ph(){I.placeholder=t('Ask a question…','Posez une question…');I.setAttribute('aria-label',I.placeholder)}
+function open(o){L.setAttribute('aria-expanded',o);L.classList.toggle('open',o);hideT();
+ if(o){B.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){B.classList.add('in')})});if(!opened){opened=true;add('b',t('Hi, I’m the automated assistant of this site. What would you like to know about Ayoub?','Bonjour, je suis l’assistant automatique de ce site. Que souhaitez-vous savoir sur Ayoub ?'))}setTimeout(function(){I.focus()},150)}
+ else{B.classList.remove('in');setTimeout(function(){if(!B.classList.contains('in'))B.hidden=true},240)}}
+var T1=d.querySelector('.t1'),T2=d.querySelector('.t2'),tt=[],tdone=false,tc=0;
+function tw(f,ms){tt.push(setTimeout(f,ms))}
+function typeIn(el,txt,done){var m=el.querySelector('.tm');m.innerHTML='<span class="typ"><i></i><i></i><i></i></span>';el.classList.add('on');tw(function(){var i=0;(function step(){if(i<=txt.length){m.textContent=txt.slice(0,i++);tw(step,24)}else if(done)done()})()},850)}
+function hideT(){tt.forEach(clearTimeout);tt=[];L.classList.remove('hi');T1.classList.remove('on');T2.classList.remove('on');T2.classList.remove('q')}
+function invite(){
+ if(tdone||B.classList.contains('in'))return;
+ try{sessionStorage.setItem('cbt','1')}catch(e){}
+ L.classList.add('hi');
+ typeIn(T1,t('Hey there!','Salut !'),function(){tw(function(){
+  typeIn(T2,t('Do you want to ask me about Ayoub?','Envie de me poser une question sur Ayoub ?'),function(){
+   L.classList.remove('hi');
+   T2.querySelector('.ty').textContent=t('Yes, ask','Oui, je pose');T2.querySelector('.tn').textContent=t('Later','Plus tard');T2.classList.add('q');
+   tw(function(){hideT();if(++tc<3)tw(invite,tc===1?30000:60000)},10000);
+  })},500)});
+}
+setTimeout(function(){var z;try{z=sessionStorage.getItem('cbt')}catch(e){}if(!z)invite()},3500);
+T1.onclick=function(){open(true)};
+T2.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(b&&b.classList.contains('tn')){tdone=true;hideT();return}open(true);if(b&&b.classList.contains('ty'))setTimeout(function(){ask('who is ayoub')},500)});
+L.onclick=function(){open(!B.classList.contains('in'))};d.querySelector('.cb-x').onclick=function(){open(false);L.focus()};
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&B.classList.contains('in'))open(false)});
+F.addEventListener('submit',function(e){e.preventDefault();var v=I.value;I.value='';ask(v)});
+M.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-go]')&&innerWidth<=480)open(false)});
+chips();ph();
+new MutationObserver(function(){chips();ph()}).observe(r,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 </body></html>
