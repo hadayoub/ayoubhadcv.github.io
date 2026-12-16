@@ -943,6 +943,99 @@ section{padding:32px 0}
 .hero .hbt>.btn:not(.o):after{animation:hbShine 3.6s ease-in-out 1.6s infinite}
 .hero .hbt>.btn.o:after{animation:hbArrow 1.7s ease-in-out infinite;transition:transform .25s}
 }
+
+/* ---- v24: Yopi video player ---- */
+.yv{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);color:#e6edf7;background:#070d1a;aspect-ratio:16/9;min-height:300px;display:grid;grid-template-columns:minmax(130px,34%) 1fr;align-items:center;gap:10px;padding:20px 22px 62px;isolation:isolate;box-shadow:0 24px 50px -30px rgba(47,125,255,.6)}
+.yv-bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 120% at 18% 20%,#17407a 0,#0b1a33 45%,#070d1a 80%)}
+.yv-bg:before,.yv-bg:after{content:"";position:absolute;border-radius:50%;filter:blur(40px);opacity:.5}
+.yv-bg:before{width:220px;height:220px;left:-40px;top:-50px;background:#2f7dff}
+.yv-bg:after{width:200px;height:200px;right:-30px;bottom:-60px;background:#34d399;opacity:.28}
+.yv-yo{display:grid;place-items:center}
+.yv-yo .rbt{width:min(100%,190px);height:auto;stroke:none;filter:drop-shadow(0 14px 26px rgba(47,125,255,.55))}
+.yv-tx{min-width:0}
+.yv-ch{display:inline-block;font:700 .72rem ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#7ae8ff;border:1px solid rgba(122,232,255,.35);border-radius:999px;padding:4px 11px;margin-bottom:12px}
+.yv-cap{margin:0 0 12px;font-size:clamp(1.05rem,2.5vw,1.55rem);line-height:1.38;font-weight:650;color:#e6edf7;min-height:4.2em}
+.yv-cap .w{opacity:.28;transition:opacity .25s,color .25s}
+.yv-cap .w.on{opacity:1}
+.yv-cap .w.cu{color:#7ae8ff}
+.yv-tags{display:flex;flex-wrap:wrap;gap:6px}
+.yv-tags span{font:600 .72rem system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.yv-ov{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;cursor:pointer;color:#fff;background:linear-gradient(rgba(5,10,22,.45),rgba(5,10,22,.7));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font:700 1rem system-ui,-apple-system,"Segoe UI",sans-serif;transition:opacity .3s}
+.yv.on .yv-ov{opacity:0;pointer-events:none}
+.yv-bigplay{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7ae8ff,#2f7dff);box-shadow:0 12px 30px -8px rgba(47,125,255,.9);transition:transform .25s}
+.yv-bigplay svg{width:30px;height:30px;fill:#04121f;margin-left:3px}
+.yv-ov:hover .yv-bigplay{transform:scale(1.1)}
+.yv-ct{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px)*0);background:linear-gradient(transparent,rgba(5,10,22,.85))}
+.yv-ct button{flex:none;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.yv-ct button:hover{background:rgba(255,255,255,.22)}
+.yv-ct button:focus-visible,.yv-ov:focus-visible,.yv-sg:focus-visible{outline:2px solid #7ae8ff;outline-offset:2px}
+.yv-ct svg{width:20px;height:20px;fill:currentColor}
+.yv-pp .i-z,.yv.on .yv-pp .i-p{display:none}
+.yv.on .yv-pp .i-z{display:block}
+.yv-snd .i-off,.yv.mute .yv-snd .i-on{display:none}
+.yv.mute .yv-snd .i-off{display:block}
+.yv-seg{flex:1;display:flex;gap:4px;min-width:0}
+.yv-sg{flex:1;height:22px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.yv-sg:before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:4px;background:rgba(255,255,255,.22)}
+.yv-sg i{position:absolute;left:0;top:9px;height:4px;border-radius:4px;width:0;background:linear-gradient(90deg,#7ae8ff,#2f7dff)}
+.yv-sg.done i{width:100%}
+.yv-sg.cur i{animation:yvfill var(--d,6s) linear forwards}
+.yv:not(.on) .yv-sg.cur i{animation:none;width:35%}
+.yv-t{flex:none;font:600 .72rem ui-monospace,Menlo,monospace;color:#cfdceb;min-width:2.6em;text-align:right}
+@keyframes yvfill{to{width:100%}}
+@keyframes yvsw{from{opacity:0;transform:translateY(8px)}}
+.yv-tx.sw .yv-cap,.yv-tx.sw .yv-tags{animation:yvsw .4s ease both}
+@media(max-width:620px){
+.yv{aspect-ratio:auto;grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;min-height:470px;padding:18px 16px 64px;text-align:center;gap:6px}
+.yv-yo .rbt{width:120px}
+.yv-cap{min-height:6.6em;font-size:1.08rem}
+.yv-tags{justify-content:center}
+.yv-t{display:none}
+}
+@media(prefers-reduced-motion:reduce){.yv-sg.cur i{animation-duration:.01s!important}.yv-tx.sw .yv-cap,.yv-tx.sw .yv-tags{animation:none}.yv-bigplay{transition:none}}
+@media print{#video{display:none}}
+
+/* ---- v25: livelier, stylish video ---- */
+.yv{box-shadow:0 30px 60px -30px rgba(47,125,255,.7),inset 0 0 0 1px rgba(122,232,255,.12)}
+.yv:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(122,232,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(122,232,255,.08) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(75% 85% at 30% 40%,#000,transparent);mask-image:radial-gradient(75% 85% at 30% 40%,#000,transparent);animation:yvgrid 10s linear infinite}
+.yv-bg:before{animation:yvorb 9s ease-in-out infinite alternate}
+.yv-bg:after{animation:yvorb 11s ease-in-out infinite alternate-reverse}
+.yv-wp{position:absolute;top:0;bottom:0;left:0;width:38%;z-index:1;pointer-events:none;opacity:0;translate:-120% 0;background:linear-gradient(100deg,transparent,rgba(122,232,255,.28),rgba(255,255,255,.12),transparent)}
+.yv-wp.go{animation:yvwp .85s ease-out}
+.yv-yo{position:relative}
+.yv-yo .rbt{position:relative;z-index:1}
+.yv-yo:before,.yv-yo:after{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(122,232,255,.45);opacity:0;pointer-events:none}
+.yv-yo.talk:before{animation:yvring 1.6s ease-out infinite}
+.yv-yo.talk:after{animation:yvring 1.6s ease-out .8s infinite}
+.yv-yo.pop{animation:yvpopy .65s cubic-bezier(.34,1.56,.64,1)}
+.yv-yo{transition:translate .25s ease-out}
+.yv-eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-left:10px;vertical-align:middle}
+.yv-eq i{width:3px;height:4px;border-radius:2px;background:linear-gradient(#7ae8ff,#2f7dff)}
+.yv:has(.yv-yo.talk) .yv-eq i{animation:yveq .55s ease-in-out infinite alternate}
+.yv-eq i:nth-child(2){animation-delay:.1s!important}.yv-eq i:nth-child(3){animation-delay:.22s!important}.yv-eq i:nth-child(4){animation-delay:.05s!important}.yv-eq i:nth-child(5){animation-delay:.17s!important}
+.yv-big{display:none;align-items:baseline;gap:12px;margin-bottom:6px}
+.yv-big.has{display:flex;justify-content:inherit}
+.yv-big b{font:800 clamp(2.6rem,7.5vw,4.6rem)/1 system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(135deg,#7ae8ff,#2f7dff 55%,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(47,125,255,.5))}
+.yv-big span{font:700 .78rem ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#cfdceb}
+.yv-cap .w{display:inline-block;white-space:pre}
+.yv-cap .w.on{animation:yvw .4s cubic-bezier(.34,1.56,.64,1)}
+.yv-tags span{animation:yvtg .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i,0)*110ms + .25s);backdrop-filter:blur(4px)}
+.yv-sg.cur i{box-shadow:0 0 10px #7ae8ff}
+.yv-ch{box-shadow:0 0 18px -4px rgba(122,232,255,.6)}
+@keyframes yvgrid{to{background-position:36px 36px}}
+@keyframes yvorb{to{transform:translate(50px,35px) scale(1.25)}}
+@keyframes yvwp{0%{translate:-120% 0;opacity:1}100%{translate:380% 0;opacity:0}}
+@keyframes yvring{0%{transform:scale(.7);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+@keyframes yvpopy{0%{transform:scale(.8) translateY(14px)}100%{transform:none}}
+@keyframes yveq{from{height:3px}to{height:14px}}
+@keyframes yvw{from{transform:translateY(10px) scale(.85)}to{transform:none}}
+@keyframes yvtg{from{opacity:0;transform:translateY(10px) scale(.8)}to{opacity:1;transform:none}}
+@media(max-width:620px){.yv-big.has{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.yv:before,.yv-bg:before,.yv-bg:after,.yv-wp,.yv-yo:before,.yv-yo:after,.yv-eq i,.yv-tags span,.yv-cap .w.on,.yv-yo.pop{animation:none!important}}
+
+.yv-ct .yv-sg{flex:1 1 0;width:auto;min-width:0;height:22px;border-radius:0;background:none}
+.yv-ct .yv-sg:hover{background:none}
+.yv-ct .yv-sg:hover:before{background:rgba(255,255,255,.4)}
 </style></head><body>
 <a class="skip" href="#about" data-fr="Aller au contenu">Skip to content</a>
 <nav><div class="wrap"><b class="logo" role="img" aria-label="Ayoub HAD"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="nlb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123a6e"/><stop offset="1" stop-color="#050b18"/></linearGradient><linearGradient id="nls" gradientUnits="userSpaceOnUse" x1="160" y1="290" x2="800" y2="730"><stop offset="0" stop-color="#7ae8ff"/><stop offset="1" stop-color="#2f7dff"/></linearGradient></defs><rect width="1024" height="1024" rx="230" fill="url(#nlb)"/><g transform="translate(512 512) translate(-480 -510)"><path class="lp" pathLength="100" d="M160 730 L300 290 L440 730 M205 590 L395 590 M560 290 L560 730 M800 290 L800 730 M560 590 L800 590" stroke="url(#nls)" stroke-width="92" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></b><span class="np" aria-hidden="true"></span><a href="#about" data-fr="À propos">About</a><a href="#services" data-fr="Expertise">Expertise</a><a href="#work" data-fr="Parcours">Experience</a><a href="#certs" data-fr="Certifications">Certifications</a><a href="#stack">Stack</a><a href="#contact">Contact</a><div class="lang"><button id="bEN" class="on" aria-label="English" title="English"><span class="f"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#C8102E" stroke-width="6"/></svg></span><span>EN</span></button><button id="bFR" aria-label="Français" title="Français"><span class="f"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></span><span>FR</span></button></div><button class="tg" aria-label="Toggle light / dark theme" title="Light / dark">◐</button><button class="mb" aria-label="Menu" aria-expanded="false">☰</button></div></nav>
@@ -978,6 +1071,39 @@ section{padding:32px 0}
 <li><b>2022</b><span data-fr="Cloud &amp; DevOps chez AXA">Cloud &amp; DevOps at AXA</span></li>
 <li><b>2025</b><span data-fr="Squad Leader Neurones · ItOps BNP">Squad Leader Neurones · ItOps BNP</span></li>
 </ol></section>
+
+<section id="video"><div class="kicker" data-fr="Vidéo">Video</div><h2 data-fr="Yopi vous présente Ayoub">Meet Ayoub, presented by Yopi</h2>
+<p class="sub" data-fr="Une présentation d’environ une minute, avec voix et sous-titres." >A one-minute intro with voice and subtitles.</p>
+<div class="yv" id="yv" role="group" aria-label="Yopi introduces Ayoub">
+<div class="yv-bg" aria-hidden="true"></div>
+<div class="yv-yo"><svg class="rbt" overflow="visible" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hY3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bfd1e6"/></linearGradient>
+<linearGradient id="sY3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--acc) 60%,#031018)"/></linearGradient>
+<linearGradient id="vY3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2c4a"/><stop offset="1" stop-color="#070d1a"/></linearGradient>
+<linearGradient id="gY3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123a6e"/><stop offset="1" stop-color="#050b18"/></linearGradient>
+<linearGradient id="lY3" gradientUnits="userSpaceOnUse" x1="160" y1="290" x2="800" y2="730"><stop offset="0" stop-color="#7ae8ff"/><stop offset="1" stop-color="#2f7dff"/></linearGradient>
+<radialGradient id="oY3"><stop offset="0" stop-color="#fff"/><stop offset="1" style="stop-color:var(--acc)"/></radialGradient>
+<clipPath id="cY3"><rect x="25" y="48.6" width="14" height="11" rx="3"/></clipPath></defs><g class="rb-h"><line x1="32" y1="7" x2="32" y2="11" stroke="#5b7390" stroke-width="1.8" stroke-linecap="round"/>
+<circle class="rb-l" cx="32" cy="4.6" r="3" fill="url(#oY3)" stroke="#0b1424" stroke-width="1"/>
+<rect x="10" y="18.5" width="6" height="11" rx="3" style="fill:var(--acc)" stroke="#0b1424" stroke-width="1.2"/><rect x="48" y="18.5" width="6" height="11" rx="3" style="fill:var(--acc)" stroke="#0b1424" stroke-width="1.2"/>
+<rect x="15" y="10.5" width="34" height="26" rx="10" fill="url(#hY3)" stroke="#0b1424" stroke-width="1.8"/>
+<rect x="19.5" y="15" width="25" height="16.5" rx="7.5" fill="url(#vY3)"/>
+<path d="M22 17.5q10-2.5 20 0" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.2" stroke-linecap="round"/>
+<g class="rb-ey"><g class="rb-e"><rect x="24.2" y="19.2" width="5.4" height="6.6" rx="2.7" fill="#38bdf8"/><rect x="34.4" y="19.2" width="5.4" height="6.6" rx="2.7" fill="#38bdf8"/><circle cx="26.1" cy="21.2" r="1" fill="#fff"/><circle cx="36.3" cy="21.2" r="1" fill="#fff"/></g></g>
+<path class="rb-m" d="M29 28.2q3 2.8 6 0" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-linecap="round"/>
+<circle class="rb-ck" cx="22.4" cy="27.4" r="1.6" fill="#f472b6" fill-opacity=".6"/><circle class="rb-ck" cx="41.6" cy="27.4" r="1.6" fill="#f472b6" fill-opacity=".6"/></g>
+<rect x="28.5" y="36" width="7" height="3.5" fill="#5b7390"/><circle cx="16" cy="55.3" r="2.6" fill="#cfdceb" stroke="#0b1424" stroke-width="1.2"/>
+<g class="rb-w"><line x1="47.6" y1="52" x2="48.4" y2="56.4" stroke="#0b1424" stroke-width="3.6" stroke-linecap="round"/><line x1="47.6" y1="52" x2="48.4" y2="56.4" stroke="#cfdceb" stroke-width="1.8" stroke-linecap="round"/><circle cx="48.7" cy="57.4" r="2.7" fill="#cfdceb" stroke="#0b1424" stroke-width="1.2"/></g>
+<g class="rb-b"><path d="M25 39L14.5 43.5L17.5 52.5L23 50.3V63H41V50.3L46.5 52.5L49.5 43.5L39 39Q32 44.5 25 39Z" fill="url(#sY3)" stroke="#0b1424" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M26.5 39.6Q32 44 37.5 39.6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="25" y="48.6" width="14" height="11" rx="3" fill="url(#gY3)" stroke="#7ae8ff" stroke-opacity=".6" stroke-width=".6"/>
+<g transform="translate(32 54.1) scale(.0125) translate(-480 -510)"><path d="M160 730L300 290L440 730M205 590L395 590M560 290L560 730M800 290L800 730M560 590L800 590" stroke="url(#lY3)" stroke-width="92" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g clip-path="url(#cY3)"><path class="rb-s" d="M22 48.6h3.5l-2.5 11h-3.5z" fill="#fff" opacity="0"/></g></g>
+<path class="rb-st" d="M54 8l1.2 3 3 1.2-3 1.2L54 16.4l-1.2-3-3-1.2 3-1.2z" fill="#7ae8ff"/></svg></div>
+<div class="yv-tx"><div class="yv-ch"></div><p class="yv-cap" aria-live="off"></p><div class="yv-tags"></div></div>
+<button class="yv-ov" type="button"><span class="yv-bigplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="yv-ovt" data-fr="Regarder la présentation · 1 min">Watch the intro · 1 min</span></button>
+<div class="yv-ct"><button class="yv-pp" type="button" aria-label="Play"><svg class="i-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-z" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><div class="yv-seg" role="group" aria-label="Chapters"></div><button class="yv-snd" type="button" aria-label="Sound"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><span class="yv-t">1/8</span></div>
+</div>
+</section>
 
 <section id="services"><div class="kicker">Expertise</div><h2 data-fr="Ce que je fais">What I do</h2>
 <p class="sub" data-fr="Du code d’infrastructure aux agents IA en production, avec la sécurité intégrée dès le départ.">From infrastructure code to AI agents in production, with security built in from the start.</p>
@@ -1049,6 +1175,113 @@ section{padding:32px 0}
 <form id="mf"><input name="n" autocomplete="name" required><input name="e" type="email" autocomplete="email" required><textarea name="m" rows="4" required></textarea><button class="btn" type="submit" data-fr="Préparer l’e-mail">Open in email</button><small data-fr="S’ouvre dans votre application de messagerie.">Opens in your email app.</small></form></details>
 </div></div></section>
 </main>
+<footer><div class="wrap">© <span id="yr">2026</span> Ayoub HAD · <span data-fr="Tous droits réservés">All rights reserved</span></div></footer>
+<script>(function(){var e=document.getElementById("yr");if(e)e.textContent=new Date().getFullYear()})()</script>
+
+<script>
+(function(){
+var R=document.getElementById('yv');if(!R)return;
+var CH={en:['Hello','Role','Experience','AI on Azure','Security','Certifications','Clients','Contact'],
+fr:['Bonjour','Rôle','Expérience','IA sur Azure','Sécurité','Certifications','Clients','Contact']};
+var T={
+en:['Hi, I’m Yopi, Ayoub’s assistant. Let me introduce him in about a minute.',
+'Ayoub HAD is a Cloud AI and DevOps engineer, and Squad Leader at Neurones IT.',
+'He has 9+ years of experience, from Java developer to cloud infrastructure and team leadership.',
+'He builds secure AI platforms on Azure: Azure OpenAI and AI Foundry provisioned with Terraform, plus containerized AI agents on AKS.',
+'Everything follows least privilege: Managed Identity, Key Vault, Private Endpoints and HashiCorp Vault.',
+'He holds 5 certifications, including CKAD, Terraform Associate and two from Microsoft.',
+'He has delivered for BNP Paribas, AXA Group Operations and Capgemini, where reliability is not optional.',
+'Want to work together? Use the contact section below, or ask me anything in the chat.'],
+fr:['Bonjour, je suis Yopi, l’assistant d’Ayoub. Laissez-moi vous le présenter en une minute environ.',
+'Ayoub HAD est ingénieur Cloud IA et DevOps, et Squad Leader chez Neurones IT.',
+'Il a plus de 9 ans d’expérience, du développement Java à l’infrastructure cloud et au pilotage d’équipes.',
+'Il construit des plateformes IA sécurisées sur Azure : Azure OpenAI et AI Foundry provisionnés avec Terraform, et des agents IA conteneurisés sur AKS.',
+'Tout repose sur le moindre privilège : Managed Identity, Key Vault, Private Endpoints et HashiCorp Vault.',
+'Il détient 5 certifications, dont CKAD, Terraform Associate et deux de Microsoft.',
+'Il a travaillé pour BNP Paribas, AXA Group Operations et Capgemini, où la fiabilité est essentielle.',
+'Envie de travailler ensemble ? Utilisez la section contact ci-dessous, ou posez-moi vos questions dans le chat.']};
+
+var SP={
+fr:['Bonjour, je suis Yopi, l’assistant d’Ayoub. Laissez-moi vous le présenter en une minute environ.',
+'Ayoub HAD est ingénieur Cloud I A et Dév Opse, et Skouad Lideur chez Neurones I T.',
+'Il a plus de neuf ans d’expérience, du développement Java à l’infrastructure cloud et au pilotage d’équipes.',
+'Il construit des plateformes I A sécurisées sur Azure : Azure Open É Aï et É Aï Faoundri provisionnés avec Terraforme, et des agents I A conteneurisés sur A K S.',
+'Tout repose sur le moindre privilège : Mannèdjed Aïdentiti, Ki Vôlt, Praïvet Èndpoïnts et Hachi Corpe Vôlt.',
+'Il détient cinq certifications, dont C K A D, Terraforme Associèt et deux de Microsoft.',
+'Il a travaillé pour B N P Paribas, Axa Groupe Opérations et Capgemini, où la fiabilité est essentielle.',
+'Envie de travailler ensemble ? Utilisez la section contact ci-dessous, ou posez-moi vos questions dans le chat.'],
+en:['Hi, I’m Yopi, Ayoub’s assistant. Let me introduce him in about a minute.',
+'Ayoub Had is a Cloud A I and Dev Ops engineer, and Squad Leader at Nuh-ron I T.',
+'He has more than nine years of experience, from Java developer to cloud infrastructure and team leadership.',
+'He builds secure A I platforms on Azure: Azure Open A I and A I Foundry provisioned with Terraform, plus containerized A I agents on A K S.',
+'Everything follows least privilege: Managed Identity, Key Vault, Private Endpoints and HashiCorp Vault.',
+'He holds five certifications, including C K A D, Terraform Associate and two from Microsoft.',
+'He has delivered for B N P Paree-bah, Axa Group Operations and Cap Zhuh Meenee, where reliability is not optional.',
+'Want to work together? Use the contact section below, or ask me anything in the chat.']};
+var TG=[[],['Cloud AI','DevOps','Squad Leader'],['Java','Cloud','Leadership'],['Azure OpenAI','AI Foundry','Terraform','AKS'],['Managed Identity','Key Vault','Private Endpoints','Vault'],['CKAD','Terraform Associate','Azure Administrator','Azure Fundamentals','SFPC'],['BNP Paribas','AXA Group Operations','Capgemini'],[]];
+var N=T.en.length,cap=R.querySelector('.yv-cap'),chip=R.querySelector('.yv-ch'),tags=R.querySelector('.yv-tags'),seg=R.querySelector('.yv-seg'),tx=R.querySelector('.yv-tx'),yo=R.querySelector('.yv-yo'),pp=R.querySelector('.yv-pp'),snd=R.querySelector('.yv-snd'),ov=R.querySelector('.yv-ov'),ovt=R.querySelector('.yv-ovt'),tm=R.querySelector('.yv-t');
+var idx=0,tok=0,timers=[],L='en',voice=null,ended=false;
+var UI={en:{play:'Play',pause:'Pause',snd:'Sound on/off',replay:'Replay',watch:'Watch the intro · 1 min',ch:'Chapter '},fr:{play:'Lecture',pause:'Pause',snd:'Activer/couper le son',replay:'Revoir',watch:'Regarder la présentation · 1 min',ch:'Chapitre '}};
+function lang(){return document.documentElement.lang==='fr'?'fr':'en'}
+function later(f,ms){var t=setTimeout(f,ms);timers.push(t)}
+function clr(){timers.forEach(clearTimeout);timers=[]}
+function hasSpeech(){return 'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window}
+function pickVoice(){if(!hasSpeech())return null;var vs=speechSynthesis.getVoices()||[],pre=L==='fr'?'fr':'en';
+ var m=vs.filter(function(v){return(v.lang||'').toLowerCase().replace('_','-').indexOf(pre)===0});if(!m.length)return null;
+ var bad=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|compact|eloquence|espeak/i;
+ function sc(v){var n=(v.name||'')+' '+(v.voiceURI||''),l=(v.lang||'').toLowerCase().replace('_','-'),x=0;
+  if(/natural|neural|online/i.test(n))x+=8;if(/premium|enhanced|siri/i.test(n))x+=6;if(/google/i.test(n))x+=5;
+  if(L==='fr'){if(l==='fr-fr')x+=4;else if(l==='fr-ca'||l==='fr-be'||l==='fr-ch')x-=1;if(/denise|henri|eloise|vivienne|remy|am[eé]lie|audrey|aur[eé]lie|thomas|marie|hortense|paul/i.test(n))x+=3}
+  else{if(l==='en-gb'||l==='en-us')x+=2;if(/aria|jenny|guy|libby|ryan|sonia|samantha|daniel|serena|karen/i.test(n))x+=3}
+  if(bad.test(n))x-=12;if(v.localService===false&&!/google|online|natural|neural/i.test(n))x-=1;return x}
+ return m.sort(function(a,b){return sc(b)-sc(a)})[0]}
+function refreshVoice(){voice=pickVoice();snd.disabled=!voice;snd.style.opacity=voice?1:.4;if(!voice)R.classList.add('mute')}
+if(hasSpeech()){speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',refreshVoice)}
+function labels(){var u=UI[L];pp.setAttribute('aria-label',R.classList.contains('on')?u.pause:u.play);snd.setAttribute('aria-label',u.snd);
+ ovt.textContent=ended?u.replay:u.watch;ov.setAttribute('aria-label',ended?u.replay:u.play);
+ [].forEach.call(seg.children,function(b,i){b.setAttribute('aria-label',u.ch+(i+1)+': '+CH[L][i])})}
+function build(){seg.innerHTML='';for(var i=0;i<N;i++){(function(i){var b=document.createElement('button');b.type='button';b.className='yv-sg';b.appendChild(document.createElement('i'));b.addEventListener('click',function(){go(i,true)});seg.appendChild(b)})(i)}}
+function est(s){return Math.max(3200,s.length*(L==='fr'?72:66))}
+function mark(i,run){[].forEach.call(seg.children,function(b,k){b.classList.toggle('done',k<i);b.classList.toggle('cur',k===i);if(k===i&&run)b.style.setProperty('--d',est(T[L][i])+'ms')})}
+var BG=[null,null,['9+',{en:'years of experience',fr:'ans d’expérience'}],null,null,['5',{en:'certifications',fr:'certifications'}],['3',{en:'clients',fr:'clients'}],null];
+var bigEl=document.createElement('div'),wp=document.createElement('div');bigEl.className='yv-big';wp.className='yv-wp';wp.setAttribute('aria-hidden','true');tx.insertBefore(bigEl,cap);R.appendChild(wp);
+chip.insertAdjacentHTML('afterend','<span class="yv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>');
+function big(i){var b=BG[i];bigEl.className='yv-big'+(b?' has':'');bigEl.innerHTML='';if(!b)return;var n=parseInt(b[0],10),suf=b[0].replace(/[0-9]/g,''),B=document.createElement('b'),sp=document.createElement('span');sp.textContent=b[1][L];bigEl.appendChild(B);bigEl.appendChild(sp);var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/900);B.textContent=Math.round(n*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+function fx(){wp.classList.remove('go');yo.classList.remove('pop');void R.offsetWidth;wp.classList.add('go');yo.classList.add('pop')}
+if(window.matchMedia&&matchMedia('(pointer:fine)').matches){R.addEventListener('mousemove',function(e){var r=R.getBoundingClientRect();yo.style.translate=((e.clientX-r.left)/r.width-.5)*14+'px '+((e.clientY-r.top)/r.height-.5)*10+'px'});R.addEventListener('mouseleave',function(){yo.style.translate='0 0'})}
+function show(i){var s=T[L][i];cap.innerHTML='';var ws=s.split(' ');ws.forEach(function(w,k){var e=document.createElement('span');e.className='w';e.textContent=w+(k<ws.length-1?' ':'');cap.appendChild(e)});
+ chip.textContent=(i+1)+'. '+CH[L][i];tags.innerHTML='';TG[i].forEach(function(t,k){var e=document.createElement('span');e.textContent=t;e.style.setProperty('--i',k);tags.appendChild(e)});big(i);fx();
+ tm.textContent=(i+1)+'/'+N;tx.classList.remove('sw');void tx.offsetWidth;tx.classList.add('sw');return cap.children}
+function stopSpeech(){try{hasSpeech()&&speechSynthesis.cancel()}catch(e){}}
+function scene(i){clr();stopSpeech();idx=i;var my=++tok,words=show(i),total=est(T[L][i]),speaking=false,done=0,pace=total*.92/words.length;
+ mark(i,true);yo.classList.add('talk');
+ [].forEach.call(words,function(w,k){later(function(){if(my!==tok)return;if(k>0)words[k-1].classList.remove('cu');w.classList.add('on','cu')},k*pace)});
+ function fin(){if(my!==tok)return;done++;if(done<2)return;yo.classList.remove('talk');[].forEach.call(words,function(w){w.classList.add('on');w.classList.remove('cu')});
+  later(function(){if(my!==tok)return;if(i<N-1)scene(i+1);else finish()},450)}
+ later(fin,total);
+ if(voice&&!R.classList.contains('mute')){try{var u=new SpeechSynthesisUtterance(SP[L][i]);u.voice=voice;u.lang=voice.lang;u.rate=L==='fr'?.95:.98;u.pitch=1;speaking=true;
+  u.onend=u.onerror=function(){fin()};speechSynthesis.speak(u);later(function(){if(speaking)fin()},total*2.2+3000)}catch(e){done++}}else{done++}}
+function finish(){tok++;ended=true;R.classList.remove('on');yo.classList.remove('talk');mark(N,false);[].forEach.call(seg.children,function(b){b.classList.add('done')});labels()}
+function start(){ended=false;R.classList.add('on');labels();scene(idx>=N?0:idx)}
+function pause(){tok++;clr();stopSpeech();yo.classList.remove('talk');R.classList.remove('on');mark(idx,false);labels()}
+function go(i,play){ended=false;idx=i;if(play||R.classList.contains('on')){R.classList.add('on');labels();scene(i)}else{tok++;clr();stopSpeech();show(i);mark(i,false);[].forEach.call(cap.children,function(w){w.classList.add('on')})}}
+ov.addEventListener('click',function(){if(ended)idx=0;start()});
+pp.addEventListener('click',function(){R.classList.contains('on')?pause():(ended?(idx=0,start()):start())});
+snd.addEventListener('click',function(){R.classList.toggle('mute');if(R.classList.contains('on'))scene(idx)});
+document.addEventListener('visibilitychange',function(){if(document.hidden&&R.classList.contains('on'))pause()});
+window.addEventListener('pagehide',stopSpeech);
+function init(){L=lang();refreshVoice();labels();var was=R.classList.contains('on');tok++;clr();stopSpeech();yo.classList.remove('talk');
+ show(idx);mark(idx,false);[].forEach.call(cap.children,function(w){w.classList.add('on')});R.classList.remove('on');labels();if(was){start()}}
+function applyHol(){var h=window.yopiHol&&window.yopiHol();if(!h||T.en[0].indexOf('__hol')===0)return;
+ var strip=function(t){return t.replace(/[\u2190-\u2BFF\uFE0F\u200D]|[\uD83C-\uDBFF][\uDC00-\uDFFF]/g,'').replace(/\s+/g,' ').replace(/\s+([!?.,])/g,'$1').trim()};
+ var more={en:h.id==='birthday'?'Thank you for visiting his website.':'Wishing you and your loved ones a wonderful day.',fr:h.id==='birthday'?'Merci de visiter son site.':'Je vous souhaite, à vous et à vos proches, une très belle journée.'};
+ ['en','fr'].forEach(function(l){T[l].unshift(h[l]+' '+more[l]);SP[l].unshift(strip(h[l])+' '+more[l]);CH[l].unshift(l==='fr'?'Vœux':'Greetings')});
+ TG.unshift([]);BG.unshift(null);N=T.en.length;tm.textContent='1/'+N}
+function boot(){applyHol();build();init()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+new MutationObserver(function(){if(lang()!==L)init()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
 <div class="flt" hidden role="status"><div class="fh"><span id="fl"></span><button class="fx" data-fr="Effacer">Clear</button></div><div class="fch" id="fch" hidden></div></div><button class="up" aria-label="Back to top">↑</button>
 <script>
 (function(){
