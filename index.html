@@ -1137,15 +1137,8 @@ section{padding:32px 0}
 @keyframes ykknock{0%,40%,100%{transform:none}10%{transform:scale(1.55) rotate(-12deg)}17%{transform:scale(1.15)}26%{transform:scale(1.55) rotate(-12deg)}33%{transform:scale(1.15)}}
 @keyframes ykring{0%,8%{opacity:0;transform:scale(.3)}11%{opacity:1}30%,100%{opacity:0;transform:scale(2.4)}}
 @media(prefers-reduced-motion:reduce){.cb-l.knock .rbt,.cb-l.knock:before,.cb-l.knock:after{animation:none!important}}
-/* ---- v32: knock on phones ---- */
-@media(max-width:620px){
-.cb-l.knock .rbt{animation-name:ykknockm!important}
-.cb-l.knock:before,.cb-l.knock:after{left:-2px;top:4px;width:36px;height:36px;border-width:2px;animation-name:ykringm}
-.yv-haha{scale:.75}
-.yv-joke{width:210px;font-size:.82rem}
-}
-@keyframes ykknockm{0%,40%,100%{transform:none}10%,26%{transform:scale(1.3) rotate(-10deg)}17%,33%{transform:scale(1.08)}}
-@keyframes ykringm{0%,8%{opacity:0;transform:scale(.3)}11%{opacity:1}30%,100%{opacity:0;transform:scale(1.7)}}
+/* ---- v32: phones ---- */
+@media(max-width:620px){.yv-joke{width:210px;font-size:.82rem}}
 /* ---- v34: Yopi leans toward the screen ---- */
 .yv .yv-yo .rbt{transition:scale .6s cubic-bezier(.34,1.4,.64,1),translate .6s ease}
 .yv.psst .yv-yo{z-index:8}
