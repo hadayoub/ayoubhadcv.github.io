@@ -1036,6 +1036,76 @@ section{padding:32px 0}
 .yv-ct .yv-sg{flex:1 1 0;width:auto;min-width:0;height:22px;border-radius:0;background:none}
 .yv-ct .yv-sg:hover{background:none}
 .yv-ct .yv-sg:hover:before{background:rgba(255,255,255,.4)}
+
+/* ---- v26: Yopi stage with speech bubble (no video box) ---- */
+#video{container-type:inline-size}
+.yv{overflow:visible;aspect-ratio:auto;min-height:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;justify-items:stretch;align-content:start;gap:18px;padding:0 0 124px;text-align:center}
+.yv:before,.yv-wp,.yv-bg:before,.yv-bg:after{display:none}
+.yv-bg{inset:-20px 0 auto;height:230px;background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--acc) 24%,transparent),transparent)}
+.yv-yo{justify-self:center;width:170px;height:170px;background:radial-gradient(50% 11% at 50% 93%,color-mix(in srgb,var(--acc) 75%,transparent),transparent)}
+.yv-yo:after,.yv-yo:before{width:70%}
+.yv .yv-yo .rbt{width:150px;animation:yvbob 3.6s ease-in-out infinite}
+.yv-tx{position:relative;padding:20px 18px;border:2px solid transparent;border-radius:30px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#7ae8ff,#2f7dff 55%,#34d399) border-box;box-shadow:0 22px 44px -28px color-mix(in srgb,var(--acc) 80%,transparent)}
+.yv-tx:before{content:"";position:absolute;top:-10px;left:calc(50% - 9px);width:18px;height:18px;rotate:45deg;background:var(--card);border-left:2px solid #2f7dff;border-top:2px solid #2f7dff;border-radius:4px 0 0}
+.yv-ch,.yv-big span{color:var(--ink)}
+.yv-ch{border-color:var(--line);box-shadow:none}
+.yv .yv-cap{color:var(--ink);font-size:1.05rem;min-height:6.9em}
+.yv-cap .w.cu{color:var(--acc)}
+.yv-tags{justify-content:center;min-height:26px}
+.yv-tags span{background:color-mix(in srgb,var(--acc) 10%,transparent);border-color:color-mix(in srgb,var(--acc) 30%,transparent)}
+.yv-big.has{justify-content:center}
+.yv-big b{background-image:linear-gradient(135deg,var(--acc),#2f7dff)}
+.yv-ov{inset:auto auto 66px 50%;translate:-50% 0;flex-direction:row;gap:10px;width:max-content;max-width:100%;padding:5px 20px 5px 5px;border-radius:999px;background:linear-gradient(135deg,#7ae8ff,#2f7dff);color:#04121f;font-size:.92rem;-webkit-backdrop-filter:none;backdrop-filter:none}
+.yv-ov .yv-bigplay{width:38px;height:38px;background:#04121f;box-shadow:none}
+.yv-ov .yv-bigplay svg{width:18px;height:18px;fill:#7ae8ff}
+.yv-ct{padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.yv-ct button{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink)}
+.yv-ct button:hover{background:color-mix(in srgb,var(--acc) 28%,transparent)}
+.yv-ct .yv-sg,.yv-ct .yv-sg:hover{background:none}
+.yv-sg:before,.yv-ct .yv-sg:hover:before{background:var(--line)}
+.yv-t{color:var(--mut)}
+@keyframes yvbob{50%{transform:translateY(-8px)}}
+/* phones: smaller Yopi and tighter bubble */
+@container (max-width:420px){
+.yv{gap:14px;padding-bottom:116px}
+.yv-yo{width:128px;height:128px}
+.yv .yv-yo .rbt{width:112px}
+.yv-bg{height:170px}
+.yv-tx{padding:16px 13px;border-radius:24px}
+.yv .yv-cap{font-size:.98rem}
+.yv-big b{font-size:2.5rem}
+.yv-ct{gap:6px;padding:6px}
+.yv-ct button{width:36px;height:36px}
+.yv-seg{gap:2px}
+.yv-t{display:none}
+}
+/* wide spaces: Yopi beside the bubble */
+@container (min-width:600px){
+.yv{grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto;align-items:center;gap:26px;text-align:left}
+.yv-yo{width:200px;height:200px}
+.yv .yv-yo .rbt{width:180px}
+.yv-bg{inset:0 auto auto -30px;width:260px}
+.yv-tx:before{top:calc(50% - 9px);left:-10px;rotate:-45deg;border-radius:4px 0 0}
+.yv-tags,.yv-big.has{justify-content:flex-start}
+}
+@container (min-width:600px){.yv .yv-cap{min-height:4.2em}}
+@media(prefers-reduced-motion:reduce){.yv .yv-yo .rbt{animation:none}}
+
+/* ---- v27: funny Yopi ---- */
+.yv-yo{cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5}
+.yv-yo:focus-visible{outline:2px solid var(--acc);border-radius:24px}
+.yv-joke{position:absolute;top:92%;left:50%;translate:-50% 0;width:230px;max-width:80vw;padding:10px 14px;border-radius:18px;background:var(--ink);color:var(--bg);font-size:.86rem;font-weight:650;line-height:1.35;text-align:center;box-shadow:0 14px 30px -12px #000a;z-index:6}
+.yv-joke[hidden]{display:none}
+@container (min-width:600px){.yv-joke{left:0;translate:0}}
+.yv .yv-yo .rbt.f0{animation:yvflip .9s ease-in-out}
+.yv .yv-yo .rbt.f1{animation:yvshake .9s ease-in-out}
+.yv .yv-yo .rbt.f2{animation:yvsquash .9s ease-in-out}
+@keyframes yvflip{50%{transform:translateY(-22px) rotate(180deg)}100%{transform:rotate(360deg)}}
+@keyframes yvshake{20%,60%{transform:rotate(-18deg)}40%,80%{transform:rotate(18deg)}}
+@keyframes yvsquash{30%{transform:scale(1.3,.65) translateY(30px)}60%{transform:scale(.8,1.2) translateY(-20px)}}
+@media(prefers-reduced-motion:reduce){.yv .yv-yo .rbt{animation:none!important}}
+.yv .yv-cap{min-height:9.7em}
+@container (min-width:600px){.yv .yv-cap{min-height:5.6em}}
 </style></head><body>
 <a class="skip" href="#about" data-fr="Aller au contenu">Skip to content</a>
 <nav><div class="wrap"><b class="logo" role="img" aria-label="Ayoub HAD"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="nlb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123a6e"/><stop offset="1" stop-color="#050b18"/></linearGradient><linearGradient id="nls" gradientUnits="userSpaceOnUse" x1="160" y1="290" x2="800" y2="730"><stop offset="0" stop-color="#7ae8ff"/><stop offset="1" stop-color="#2f7dff"/></linearGradient></defs><rect width="1024" height="1024" rx="230" fill="url(#nlb)"/><g transform="translate(512 512) translate(-480 -510)"><path class="lp" pathLength="100" d="M160 730 L300 290 L440 730 M205 590 L395 590 M560 290 L560 730 M800 290 L800 730 M560 590 L800 590" stroke="url(#nls)" stroke-width="92" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></b><span class="np" aria-hidden="true"></span><a href="#about" data-fr="À propos">About</a><a href="#services" data-fr="Expertise">Expertise</a><a href="#work" data-fr="Parcours">Experience</a><a href="#certs" data-fr="Certifications">Certifications</a><a href="#stack">Stack</a><a href="#contact">Contact</a><div class="lang"><button id="bEN" class="on" aria-label="English" title="English"><span class="f"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#C8102E" stroke-width="6"/></svg></span><span>EN</span></button><button id="bFR" aria-label="Français" title="Français"><span class="f"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></span><span>FR</span></button></div><button class="tg" aria-label="Toggle light / dark theme" title="Light / dark">◐</button><button class="mb" aria-label="Menu" aria-expanded="false">☰</button></div></nav>
@@ -1205,8 +1275,8 @@ var SP={
 fr:['Bonjour, je suis Yopi, l’assistant d’Ayoub. Laissez-moi vous le présenter en une minute environ.',
 'Ayoub HAD est ingénieur Cloud I A et Dév Opse, et Skouad Lideur chez Neurones I T.',
 'Il a plus de neuf ans d’expérience, du développement Java à l’infrastructure cloud et au pilotage d’équipes.',
-'Il construit des plateformes I A sécurisées sur Azure : Azure Open É Aï et É Aï Faoundri provisionnés avec Terraforme, et des agents I A conteneurisés sur A K S.',
-'Tout repose sur le moindre privilège : Mannèdjed Aïdentiti, Ki Vôlt, Praïvet Èndpoïnts et Hachi Corpe Vôlt.',
+'Il construit des plateformes I A sécurisées sur Azure : Azure Open éaï et éaï Faoundri provisionnés avec Terraforme, et des agents I A conteneurisés sur A K S.',
+'Tout repose sur le moindre privilège : Mannèdjed Aïdentiti, Ki Vôlt, Praïvet Endpoints et Hachicorp Volt.',
 'Il détient cinq certifications, dont C K A D, Terraforme Associèt et deux de Microsoft.',
 'Il a travaillé pour B N P Paribas, Axa Groupe Opérations et Capgemini, où la fiabilité est essentielle.',
 'Envie de travailler ensemble ? Utilisez la section contact ci-dessous, ou posez-moi vos questions dans le chat.'],
@@ -1218,6 +1288,10 @@ en:['Hi, I’m Yopi, Ayoub’s assistant. Let me introduce him in about a minute
 'He holds five certifications, including C K A D, Terraform Associate and two from Microsoft.',
 'He has delivered for B N P Paree-bah, Axa Group Operations and Cap Zhuh Meenee, where reliability is not optional.',
 'Want to work together? Use the contact section below, or ask me anything in the chat.']};
+var JK={
+fr:['Promis, je suis plus rapide qu’un entretien RH.','','Le café n’est pas compté dans les années, sinon il en aurait quarante.','Ses agents IA travaillent la nuit. Eux, ils ne demandent pas de pause café.','Même moi, je n’ai pas le mot de passe. J’ai essayé.','Cinq ! Moi, je n’ai même pas mon permis de robot.','Et aucun serveur n’a été maltraité. Enfin, presque.','Je ne mords pas, je n’ai pas de dents.'],
+en:['I promise I’m faster than an HR interview.','','Coffee breaks not included, or it would be forty.','His AI agents work nights. They never ask for a coffee break.','Even I don’t have the password. I tried.','Five! I don’t even have my robot driving licence.','And no servers were harmed. Well, almost.','I don’t bite. I have no teeth.']};
+['en','fr'].forEach(function(l){JK[l].forEach(function(j,i){if(!j)return;T[l][i]+=' '+j;SP[l][i]+=' '+(l==='fr'?j.replace('IA','I A').replace('RH','R H'):j.replace('AI','A I').replace('HR','H R'))})});
 var TG=[[],['Cloud AI','DevOps','Squad Leader'],['Java','Cloud','Leadership'],['Azure OpenAI','AI Foundry','Terraform','AKS'],['Managed Identity','Key Vault','Private Endpoints','Vault'],['CKAD','Terraform Associate','Azure Administrator','Azure Fundamentals','SFPC'],['BNP Paribas','AXA Group Operations','Capgemini'],[]];
 var N=T.en.length,cap=R.querySelector('.yv-cap'),chip=R.querySelector('.yv-ch'),tags=R.querySelector('.yv-tags'),seg=R.querySelector('.yv-seg'),tx=R.querySelector('.yv-tx'),yo=R.querySelector('.yv-yo'),pp=R.querySelector('.yv-pp'),snd=R.querySelector('.yv-snd'),ov=R.querySelector('.yv-ov'),ovt=R.querySelector('.yv-ovt'),tm=R.querySelector('.yv-t');
 var idx=0,tok=0,timers=[],L='en',voice=null,ended=false;
@@ -1280,6 +1354,21 @@ function applyHol(){var h=window.yopiHol&&window.yopiHol();if(!h||T.en[0].indexO
 function boot(){applyHol();build();init()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 new MutationObserver(function(){if(lang()!==L)init()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
+<script>
+(function(){
+var yo=document.querySelector('#yv .yv-yo');if(!yo)return;
+var J={en:['Hey, that tickles! My antenna is very sensitive.','I told Kubernetes a joke. It restarted 5 times laughing.','Why did the developer go broke? He used up all his cache.','I would tell you a UDP joke, but you might not get it.','“It works on my machine.” So we shipped Ayoub’s machine. That’s Docker.','Stop poking me and hire Ayoub already!'],
+fr:['Hé, ça chatouille ! Mon antenne est très sensible.','J’ai raconté une blague à Kubernetes. Il a redémarré 5 fois de rire.','Pourquoi le serveur a-t-il froid ? Il a trop de fenêtres ouvertes.','Je connais une blague sur UDP, mais pas sûr qu’elle vous arrive.','« Ça marche sur ma machine. » Alors on a livré la machine. Voilà Docker.','Arrêtez de me toucher et recrutez Ayoub !']};
+var b=document.createElement('div'),n=0,t;b.className='yv-joke';b.hidden=true;b.setAttribute('role','status');yo.appendChild(b);
+var r=yo.querySelector('.rbt');
+yo.setAttribute('role','button');yo.tabIndex=0;yo.setAttribute('aria-label','Yopi 😄');
+function joke(){var l=J[document.documentElement.lang==='fr'?'fr':'en'];b.textContent=l[n%l.length];b.hidden=false;
+r.classList.remove('f0','f1','f2');void r.getBoundingClientRect();r.classList.add('f'+n%3);n++;
+clearTimeout(t);t=setTimeout(function(){b.hidden=true;r.classList.remove('f0','f1','f2')},4500)}
+yo.addEventListener('click',joke);
+yo.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();joke()}});
 })();
 </script>
 <div class="flt" hidden role="status"><div class="fh"><span id="fl"></span><button class="fx" data-fr="Effacer">Clear</button></div><div class="fch" id="fch" hidden></div></div><button class="up" aria-label="Back to top">↑</button>
