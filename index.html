@@ -846,14 +846,22 @@ section{padding:32px 0}
 }
 /* ---- v14: keep holiday outfits uncropped in the round chat-header avatar ---- */
 .cb-av .rbt[class*="hol-"]{width:36px;height:36px}
-/* ---- v15: holiday greeting visible on touch screens (title tooltips never show there) ---- */
-.hb{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px max(10px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left));font-size:.88rem;line-height:1.35;text-align:center;background:color-mix(in srgb,var(--acc) 12%,var(--bg));border-bottom:1px solid var(--line);color:var(--ink)}
-.hb[hidden]{display:none}
-.hb span{min-width:0;overflow-wrap:anywhere}
-.hb button{flex:none;border:0;background:none;color:var(--mut);font-size:1.3rem;line-height:1;width:36px;height:36px;border-radius:8px;cursor:pointer}
-@media print{.hb{display:none}}
 @media(max-width:700px){nav.dressed:not(.open) .wrap{height:64px}}
 @media(max-width:480px){.clink a[href^="mailto"] b{font-size:.84rem}.cb-l{scale:.82;transform-origin:bottom right}}
+/* ---- v16: Yopi teaser bubbles snug against the avatar on phones ---- */
+@media(max-width:480px){
+.cb-tw{right:64px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 84px);gap:8px}
+.cb-tw .cb-t,.cb-tw .t1{right:auto;bottom:auto;padding:9px 14px;font-size:.84rem;line-height:1.3;font-weight:600;letter-spacing:-.01em;border-radius:18px 18px 6px 18px;overflow:visible;-webkit-tap-highlight-color:transparent;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 11%,var(--card)),var(--card) 70%) padding-box,linear-gradient(135deg,#7ae8ff,#2f7dff,#34d399) border-box;box-shadow:0 12px 28px -10px rgba(47,125,255,.55),0 2px 8px -2px rgba(0,0,0,.25)}
+.cb-tw .cb-t:before{inset:0;width:auto;translate:none;border-radius:inherit;background:linear-gradient(105deg,transparent 35%,rgba(122,232,255,.3) 50%,transparent 65%) 200% 0/250% 100% no-repeat;animation:ysh 3.4s ease-in-out infinite}
+@keyframes ysh{0%,45%{background-position:200% 0}100%{background-position:-100% 0}}
+.cb-tw .cb-t:after{content:"";position:absolute;right:-6.5px;bottom:13px;width:10px;height:10px;background:var(--card);border:solid #33b3b6;border-width:0 1.5px 1.5px 0;border-radius:0 0 3px 0;transform:rotate(-45deg);pointer-events:none}
+.cb-tw .t2:not(.on){position:absolute;right:0;bottom:0}
+.cb-tw:has(.t2.on) .t1{display:none}
+.cb-tw .tm{text-wrap:balance}
+.cb-t.q .tq{margin-top:8px}
+.tq button{padding:6px 14px;font-size:.78rem;font-weight:600}
+.tq .ty{background:linear-gradient(135deg,#7ae8ff,#2f7dff);border-color:transparent;color:#04121f;box-shadow:0 6px 14px -6px rgba(47,125,255,.85)}
+}
 </style></head><body>
 <a class="skip" href="#about" data-fr="Aller au contenu">Skip to content</a>
 <nav><div class="wrap"><b class="logo" role="img" aria-label="Ayoub HAD"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="nlb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123a6e"/><stop offset="1" stop-color="#050b18"/></linearGradient><linearGradient id="nls" gradientUnits="userSpaceOnUse" x1="160" y1="290" x2="800" y2="730"><stop offset="0" stop-color="#7ae8ff"/><stop offset="1" stop-color="#2f7dff"/></linearGradient></defs><rect width="1024" height="1024" rx="230" fill="url(#nlb)"/><g transform="translate(512 512) translate(-480 -510)"><path class="lp" pathLength="100" d="M160 730 L300 290 L440 730 M205 590 L395 590 M560 290 L560 730 M800 290 L800 730 M560 590 L800 590" stroke="url(#nls)" stroke-width="92" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></b><span class="np" aria-hidden="true"></span><a href="#about" data-fr="À propos">About</a><a href="#services" data-fr="Expertise">Expertise</a><a href="#work" data-fr="Parcours">Experience</a><a href="#certs" data-fr="Certifications">Certifications</a><a href="#stack">Stack</a><a href="#contact">Contact</a><div class="lang"><button id="bEN" class="on" aria-label="English" title="English"><span class="f"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#C8102E" stroke-width="6"/></svg></span><span>EN</span></button><button id="bFR" aria-label="Français" title="Français"><span class="f"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></span><span>FR</span></button></div><button class="tg" aria-label="Toggle light / dark theme" title="Light / dark">◐</button><button class="mb" aria-label="Menu" aria-expanded="false">☰</button></div></nav>
@@ -1651,21 +1659,6 @@ m.addEventListener('keydown',function(e){
 });
 new MutationObserver(function(){labels();if(isOpen)render()}).observe(r,{attributes:true,attributeFilter:['lang']});
 labels();
-})();
-</script>
-<script>
-(function(){
- var h=window.yopiHol&&window.yopiHol();if(!h)return;
- var k='hb-'+h.id,z;try{z=sessionStorage.getItem(k)}catch(e){}
- if(z)return;
- var nav=document.querySelector('nav');if(!nav)return;
- var b=document.createElement('div'),s=document.createElement('span'),x=document.createElement('button'),r=document.documentElement;
- b.className='hb';b.setAttribute('role','status');
- x.type='button';x.setAttribute('aria-label','Close');x.textContent='\u00d7';
- function fill(){s.textContent=r.lang==='fr'?h.fr:h.en}
- fill();b.appendChild(s);b.appendChild(x);nav.insertAdjacentElement('afterend',b);
- x.onclick=function(){b.hidden=true;try{sessionStorage.setItem(k,'1')}catch(e){}};
- new MutationObserver(fill).observe(r,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 </body></html>
