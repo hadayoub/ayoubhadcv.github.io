@@ -1106,6 +1106,51 @@ section{padding:32px 0}
 @media(prefers-reduced-motion:reduce){.yv .yv-yo .rbt{animation:none!important}}
 .yv .yv-cap{min-height:9.7em}
 @container (min-width:600px){.yv .yv-cap{min-height:5.6em}}
+.yv-haha{position:absolute;top:4px;left:calc(50% + 46px);white-space:nowrap;font-weight:850;font-size:1.05rem;color:var(--ink);rotate:10deg;pointer-events:none}
+.yv-haha[hidden]{display:none}
+.yv .yv-yo .rbt.lol{animation:yvlol .35s ease-in-out 4}
+@keyframes yvlol{25%{transform:translateY(-10px) rotate(-9deg)}75%{transform:translateY(-4px) rotate(9deg)}}
+/* ---- v28: stylish laugh ---- */
+.yv .yv-haha{position:absolute;left:50%;top:45%;width:0;height:0;rotate:0deg}
+.yv-haha i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;background:#7ae8ff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:yvburst .9s ease-out 2}
+.yv-haha i:nth-child(3n){background:#2f7dff}.yv-haha i:nth-child(3n+1){background:#34d399}
+.yv-haha i:nth-child(1){--a:0deg}.yv-haha i:nth-child(2){--a:36deg}.yv-haha i:nth-child(3){--a:72deg}.yv-haha i:nth-child(4){--a:108deg}.yv-haha i:nth-child(5){--a:144deg}.yv-haha i:nth-child(6){--a:180deg}.yv-haha i:nth-child(7){--a:216deg}.yv-haha i:nth-child(8){--a:252deg}.yv-haha i:nth-child(9){--a:288deg}.yv-haha i:nth-child(10){--a:324deg}
+@keyframes yvburst{0%{opacity:0;transform:rotate(var(--a)) translateY(-40px) scale(.3)}30%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(-100px) rotate(90deg) scale(1.2)}}
+.yv .yv-yo .rbt.lol{animation:yvlol .7s cubic-bezier(.34,1.56,.64,1) 2;transform-origin:50% 90%}
+@keyframes yvlol{15%{transform:scale(1.12,.86)}35%{transform:translateY(-22px) rotate(-10deg) scale(.95,1.08)}55%{transform:scale(1.08,.92) rotate(6deg)}75%{transform:translateY(-10px) rotate(-4deg)}}
+.yv .rbt.lol .rb-e{animation:none;transform-box:fill-box;transform-origin:center;transform:scaleY(.22)}
+.yv .rbt.lol .rb-m{fill:#38bdf8;transform-box:fill-box;transform-origin:top;animation:yvmouth .18s ease-in-out infinite alternate}
+.yv .rbt.lol .rb-ck{fill-opacity:1}
+@keyframes yvmouth{from{transform:scale(1.1,1)}to{transform:scale(1.3,2)}}
+@media(prefers-reduced-motion:reduce){.yv-haha i,.yv .rbt.lol .rb-m{animation:none}}
+/* ---- v29: voice-synced, smoother motion ---- */
+.yv .yv-yo.talk .rbt:not(.lol) .rb-m{fill:#38bdf8;transform-box:fill-box;transform-origin:top;animation:yvsay .36s ease-in-out infinite alternate}
+@keyframes yvsay{from{transform:scaleY(.7)}to{transform:scale(1.1,1.7)}}
+.yv .yv-cap .w{transition:opacity .35s ease,color .35s ease}
+.yv .yv-cap .w.on{animation:none}
+@media(prefers-reduced-motion:reduce){.yv .yv-yo.talk .rbt .rb-m{animation:none}}
+/* ---- v31: Yopi knocks from his own corner ---- */
+.cb-l.knock{overflow:visible}
+.cb-l.knock .rbt{animation:ykknock 2.4s ease-in-out 2!important;transform-origin:100% 100%}
+.cb-l.knock:before,.cb-l.knock:after{content:"";position:absolute;left:-6px;top:6px;width:44px;height:44px;border-radius:50%;border:3px solid #7ae8ff;box-shadow:0 0 12px #2f7dff;opacity:0;pointer-events:none;animation:ykring 2.4s ease-out 2}
+.cb-l.knock:after{animation-delay:.38s}
+@keyframes ykknock{0%,40%,100%{transform:none}10%{transform:scale(1.55) rotate(-12deg)}17%{transform:scale(1.15)}26%{transform:scale(1.55) rotate(-12deg)}33%{transform:scale(1.15)}}
+@keyframes ykring{0%,8%{opacity:0;transform:scale(.3)}11%{opacity:1}30%,100%{opacity:0;transform:scale(2.4)}}
+@media(prefers-reduced-motion:reduce){.cb-l.knock .rbt,.cb-l.knock:before,.cb-l.knock:after{animation:none!important}}
+/* ---- v32: knock on phones ---- */
+@media(max-width:620px){
+.cb-l.knock .rbt{animation-name:ykknockm!important}
+.cb-l.knock:before,.cb-l.knock:after{left:-2px;top:4px;width:36px;height:36px;border-width:2px;animation-name:ykringm}
+.yv-haha{scale:.75}
+.yv-joke{width:210px;font-size:.82rem}
+}
+@keyframes ykknockm{0%,40%,100%{transform:none}10%,26%{transform:scale(1.3) rotate(-10deg)}17%,33%{transform:scale(1.08)}}
+@keyframes ykringm{0%,8%{opacity:0;transform:scale(.3)}11%{opacity:1}30%,100%{opacity:0;transform:scale(1.7)}}
+/* ---- v34: Yopi leans toward the screen ---- */
+.yv .yv-yo .rbt{transition:scale .6s cubic-bezier(.34,1.4,.64,1),translate .6s ease}
+.yv.psst .yv-yo{z-index:8}
+.yv.psst .yv-yo .rbt{scale:1.38;translate:0 8px;animation:none;filter:drop-shadow(0 22px 30px #0009)}
+@media(prefers-reduced-motion:reduce){.yv .yv-yo .rbt{transition:none}}
 </style></head><body>
 <a class="skip" href="#about" data-fr="Aller au contenu">Skip to content</a>
 <nav><div class="wrap"><b class="logo" role="img" aria-label="Ayoub HAD"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="nlb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123a6e"/><stop offset="1" stop-color="#050b18"/></linearGradient><linearGradient id="nls" gradientUnits="userSpaceOnUse" x1="160" y1="290" x2="800" y2="730"><stop offset="0" stop-color="#7ae8ff"/><stop offset="1" stop-color="#2f7dff"/></linearGradient></defs><rect width="1024" height="1024" rx="230" fill="url(#nlb)"/><g transform="translate(512 512) translate(-480 -510)"><path class="lp" pathLength="100" d="M160 730 L300 290 L440 730 M205 590 L395 590 M560 290 L560 730 M800 290 L800 730 M560 590 L800 590" stroke="url(#nls)" stroke-width="92" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></b><span class="np" aria-hidden="true"></span><a href="#about" data-fr="À propos">About</a><a href="#services" data-fr="Expertise">Expertise</a><a href="#work" data-fr="Parcours">Experience</a><a href="#certs" data-fr="Certifications">Certifications</a><a href="#stack">Stack</a><a href="#contact">Contact</a><div class="lang"><button id="bEN" class="on" aria-label="English" title="English"><span class="f"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#C8102E" stroke-width="6"/></svg></span><span>EN</span></button><button id="bFR" aria-label="Français" title="Français"><span class="f"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></span><span>FR</span></button></div><button class="tg" aria-label="Toggle light / dark theme" title="Light / dark">◐</button><button class="mb" aria-label="Menu" aria-expanded="false">☰</button></div></nav>
@@ -1289,12 +1334,12 @@ en:['Hi, I’m Yopi, Ayoub’s assistant. Let me introduce him in about a minute
 'He has delivered for B N P Paree-bah, Axa Group Operations and Cap Zhuh Meenee, where reliability is not optional.',
 'Want to work together? Use the contact section below, or ask me anything in the chat.']};
 var JK={
-fr:['Promis, je suis plus rapide qu’un entretien RH.','','Le café n’est pas compté dans les années, sinon il en aurait quarante.','Ses agents IA travaillent la nuit. Eux, ils ne demandent pas de pause café.','Même moi, je n’ai pas le mot de passe. J’ai essayé.','Cinq ! Moi, je n’ai même pas mon permis de robot.','Et aucun serveur n’a été maltraité. Enfin, presque.','Je ne mords pas, je n’ai pas de dents.'],
-en:['I promise I’m faster than an HR interview.','','Coffee breaks not included, or it would be forty.','His AI agents work nights. They never ask for a coffee break.','Even I don’t have the password. I tried.','Five! I don’t even have my robot driving licence.','And no servers were harmed. Well, almost.','I don’t bite. I have no teeth.']};
+fr:['Promis, je suis plus rapide qu’un entretien RH.','','Le café n’est pas compté dans les années, sinon il en aurait quarante.','Ses agents IA travaillent la nuit. Eux, ils ne demandent pas de pause café.','Même moi, je n’ai pas le mot de passe. J’ai essayé.','Cinq ! Moi, je n’ai même pas mon permis de robot.','Et aucun serveur n’a été maltraité. Enfin, presque.','Entre nous… si Ayoub m’entend raconter des blagues aux recruteurs sans sa permission, il va me virer de mon poste sur le site !'],
+en:['I promise I’m faster than an HR interview.','','Coffee breaks not included, or it would be forty.','His AI agents work nights. They never ask for a coffee break.','Even I don’t have the password. I tried.','Five! I don’t even have my robot driving licence.','And no servers were harmed. Well, almost.','Between us… if Ayoub hears me telling jokes to recruiters without his permission, he’ll fire me from my job on this website!']};
 ['en','fr'].forEach(function(l){JK[l].forEach(function(j,i){if(!j)return;T[l][i]+=' '+j;SP[l][i]+=' '+(l==='fr'?j.replace('IA','I A').replace('RH','R H'):j.replace('AI','A I').replace('HR','H R'))})});
 var TG=[[],['Cloud AI','DevOps','Squad Leader'],['Java','Cloud','Leadership'],['Azure OpenAI','AI Foundry','Terraform','AKS'],['Managed Identity','Key Vault','Private Endpoints','Vault'],['CKAD','Terraform Associate','Azure Administrator','Azure Fundamentals','SFPC'],['BNP Paribas','AXA Group Operations','Capgemini'],[]];
 var N=T.en.length,cap=R.querySelector('.yv-cap'),chip=R.querySelector('.yv-ch'),tags=R.querySelector('.yv-tags'),seg=R.querySelector('.yv-seg'),tx=R.querySelector('.yv-tx'),yo=R.querySelector('.yv-yo'),pp=R.querySelector('.yv-pp'),snd=R.querySelector('.yv-snd'),ov=R.querySelector('.yv-ov'),ovt=R.querySelector('.yv-ovt'),tm=R.querySelector('.yv-t');
-var idx=0,tok=0,timers=[],L='en',voice=null,ended=false;
+var yvK=1,yvU=null,idx=0,tok=0,timers=[],L='en',voice=null,ended=false;
 var UI={en:{play:'Play',pause:'Pause',snd:'Sound on/off',replay:'Replay',watch:'Watch the intro · 1 min',ch:'Chapter '},fr:{play:'Lecture',pause:'Pause',snd:'Activer/couper le son',replay:'Revoir',watch:'Regarder la présentation · 1 min',ch:'Chapitre '}};
 function lang(){return document.documentElement.lang==='fr'?'fr':'en'}
 function later(f,ms){var t=setTimeout(f,ms);timers.push(t)}
@@ -1327,17 +1372,31 @@ function show(i){var s=T[L][i];cap.innerHTML='';var ws=s.split(' ');ws.forEach(f
  chip.textContent=(i+1)+'. '+CH[L][i];tags.innerHTML='';TG[i].forEach(function(t,k){var e=document.createElement('span');e.textContent=t;e.style.setProperty('--i',k);tags.appendChild(e)});big(i);fx();
  tm.textContent=(i+1)+'/'+N;tx.classList.remove('sw');void tx.offsetWidth;tx.classList.add('sw');return cap.children}
 function stopSpeech(){try{hasSpeech()&&speechSynthesis.cancel()}catch(e){}}
-function scene(i){clr();stopSpeech();idx=i;var my=++tok,words=show(i),total=est(T[L][i]),speaking=false,done=0,pace=total*.92/words.length;
- mark(i,true);yo.classList.add('talk');
- [].forEach.call(words,function(w,k){later(function(){if(my!==tok)return;if(k>0)words[k-1].classList.remove('cu');w.classList.add('on','cu')},k*pace)});
- function fin(){if(my!==tok)return;done++;if(done<2)return;yo.classList.remove('talk');[].forEach.call(words,function(w){w.classList.add('on');w.classList.remove('cu')});
-  later(function(){if(my!==tok)return;if(i<N-1)scene(i+1);else finish()},450)}
- later(fin,total);
- if(hasSpeech()&&!R.classList.contains('mute')){voice=voice&&voice.lang.toLowerCase().indexOf(L)===0?voice:pickVoice();try{var u=new SpeechSynthesisUtterance(SP[L][i]);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang=L==='fr'?'fr-FR':'en-US';u.rate=L==='fr'?.95:.98;u.pitch=1;speaking=true;
-  u.onend=u.onerror=function(){fin()};speechSynthesis.speak(u);later(function(){if(speaking)fin()},total*2.2+3000)}catch(e){done++}}else{done++}}
+function scene(i){clr();stopSpeech();R.classList.remove('psst');idx=i;var my=++tok,words=show(i),total=est(T[L][i]),speaking=false,done=0,pace=total*.92/words.length;
+ var W=[].slice.call(words),txt=T[L][i],at=[],pos=0,cu=-1,bounded=false,began=0,over=false;
+ W.forEach(function(w){at.push(pos/txt.length);pos+=w.textContent.length});
+ total=Math.round(total*yvK);yo.classList.remove('talk');
+ function light(k){if(my!==tok||k<=cu)return;for(var n=0;n<=k;n++){W[n].classList.add('on');W[n].classList.toggle('cu',n===k)}cu=k}
+ function run(){if(my!==tok||began||over)return;began=performance.now();yo.classList.add('talk');
+  var b=seg.children[i];b.classList.remove('cur');void b.offsetWidth;b.style.setProperty('--d',total+'ms');b.classList.add('cur');
+  W.forEach(function(w,k){later(function(){if(!bounded)light(k)},at[k]*total*.94)})}
+ function fin(){if(my!==tok||over)return;over=true;yo.classList.remove('talk');W.forEach(function(w){w.classList.add('on');w.classList.remove('cu')});
+  var funny=JK[L].some(function(j){return j&&txt.slice(-j.length)===j});if(funny&&window.yopiLaugh)window.yopiLaugh();
+  later(function(){if(my!==tok)return;if(i<N-1)scene(i+1);else finish()},funny?1500:300)}
+ function silent(){run();later(fin,total)}
+ if(hasSpeech()&&!R.classList.contains('mute')){try{voice=voice&&voice.lang.toLowerCase().indexOf(L)===0?voice:pickVoice();
+  var sp=SP[L][i],wi=sp.search(/Entre nous…|Between us…/),u=new SpeechSynthesisUtterance(wi>0?sp.slice(0,wi):sp);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang=L==='fr'?'fr-FR':'en-US';u.rate=L==='fr'?.95:.98;u.pitch=1.4;
+  u.onstart=run;
+  u.onboundary=function(e){if(my!==tok||(e.name&&e.name!=='word'))return;run();bounded=true;var p=(e.charIndex+1)/sp.length,k=0;while(k<W.length-1&&at[k+1]<=p)k++;light(k)};
+  var done=function(){if(my!==tok)return;if(began){var d=performance.now()-began;if(d>1500)yvK=Math.min(1.6,Math.max(.7,d/est(txt)))}fin()};
+  u.onend=wi<0?done:function(){if(my!==tok)return;var w=new SpeechSynthesisUtterance(sp.slice(wi));if(voice)w.voice=voice;w.lang=u.lang;w.rate=u.rate;w.pitch=u.pitch;R.classList.add('psst');
+   w.onboundary=function(e){if(my!==tok||(e.name&&e.name!=='word'))return;var p=(wi+e.charIndex+1)/sp.length,k=0;while(k<W.length-1&&at[k+1]<=p)k++;light(k)};
+   w.onend=w.onerror=function(){R.classList.remove('psst');done()};yvU=w;later(function(){if(my===tok)speechSynthesis.speak(w)},350)};
+  u.onerror=function(){if(my!==tok)return;if(!began)silent();else later(fin,Math.max(0,total-(performance.now()-began)))};
+  yvU=u;speechSynthesis.speak(u);later(function(){if(!began)silent()},1800);later(fin,total*2.2+3000)}catch(e){silent()}}else silent()}
 function finish(){tok++;ended=true;R.classList.remove('on');yo.classList.remove('talk');mark(N,false);[].forEach.call(seg.children,function(b){b.classList.add('done')});labels()}
 function start(){ended=false;R.classList.add('on');labels();scene(idx>=N?0:idx)}
-function pause(){tok++;clr();stopSpeech();yo.classList.remove('talk');R.classList.remove('on');mark(idx,false);labels()}
+function pause(){R.classList.remove('psst');tok++;clr();stopSpeech();yo.classList.remove('talk');R.classList.remove('on');mark(idx,false);labels()}
 function go(i,play){ended=false;idx=i;if(play||R.classList.contains('on')){R.classList.add('on');labels();scene(i)}else{tok++;clr();stopSpeech();show(i);mark(i,false);[].forEach.call(cap.children,function(w){w.classList.add('on')})}}
 ov.addEventListener('click',function(){if(ended)idx=0;start()});
 pp.addEventListener('click',function(){R.classList.contains('on')?pause():(ended?(idx=0,start()):start())});
@@ -1359,16 +1418,29 @@ new MutationObserver(function(){if(lang()!==L)init()}).observe(document.document
 <script>
 (function(){
 var yo=document.querySelector('#yv .yv-yo');if(!yo)return;
-var J={en:['Hey, that tickles! My antenna is very sensitive.','I told Kubernetes a joke. It restarted 5 times laughing.','Why did the developer go broke? He used up all his cache.','I would tell you a UDP joke, but you might not get it.','“It works on my machine.” So we shipped Ayoub’s machine. That’s Docker.','Stop poking me and hire Ayoub already!'],
-fr:['Hé, ça chatouille ! Mon antenne est très sensible.','J’ai raconté une blague à Kubernetes. Il a redémarré 5 fois de rire.','Pourquoi le serveur a-t-il froid ? Il a trop de fenêtres ouvertes.','Je connais une blague sur UDP, mais pas sûr qu’elle vous arrive.','« Ça marche sur ma machine. » Alors on a livré la machine. Voilà Docker.','Arrêtez de me toucher et recrutez Ayoub !']};
+var J={en:['Between us… if Ayoub hears me telling jokes to recruiters without his permission, he’ll fire me from my job on this website!','Hey, that tickles! My antenna is very sensitive.','I told Kubernetes a joke. It restarted 5 times laughing.','Why did the developer go broke? He used up all his cache.','I would tell you a UDP joke, but you might not get it.','“It works on my machine.” So we shipped Ayoub’s machine. That’s Docker.','Stop poking me and hire Ayoub already!'],
+fr:['Entre nous… si Ayoub m’entend raconter des blagues aux recruteurs sans sa permission, il va me virer de mon poste sur le site !','Hé, ça chatouille ! Mon antenne est très sensible.','J’ai raconté une blague à Kubernetes. Il a redémarré 5 fois de rire.','Pourquoi le serveur a-t-il froid ? Il a trop de fenêtres ouvertes.','Je connais une blague sur UDP, mais pas sûr qu’elle vous arrive.','« Ça marche sur ma machine. » Alors on a livré la machine. Voilà Docker.','Arrêtez de me toucher et recrutez Ayoub !']};
 var b=document.createElement('div'),n=0,t;b.className='yv-joke';b.hidden=true;b.setAttribute('role','status');yo.appendChild(b);
 var r=yo.querySelector('.rbt');
 yo.setAttribute('role','button');yo.tabIndex=0;yo.setAttribute('aria-label','Yopi 😄');
 function joke(){var l=J[document.documentElement.lang==='fr'?'fr':'en'];b.textContent=l[n%l.length];b.hidden=false;
 r.classList.remove('f0','f1','f2');void r.getBoundingClientRect();r.classList.add('f'+n%3);n++;
+clearTimeout(window.yopiLt);window.yopiLt=setTimeout(window.yopiLaugh,2200);
 clearTimeout(t);t=setTimeout(function(){b.hidden=true;r.classList.remove('f0','f1','f2')},4500)}
+var h=document.createElement('span'),ht;h.className='yv-haha';h.innerHTML=Array(11).join('<i></i>');h.hidden=true;h.setAttribute('aria-hidden','true');yo.appendChild(h);
+window.yopiLaugh=function(){clearTimeout(ht);h.hidden=false;r.classList.remove('f0','f1','f2','lol');void r.getBoundingClientRect();r.classList.add('lol');ht=setTimeout(function(){h.hidden=true;r.classList.remove('lol')},1400)};
 yo.addEventListener('click',joke);
 yo.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();joke()}});
+})();
+</script>
+<script>
+(function(){
+function knock(){
+ var b=document.querySelector('.cb-l'),p=document.querySelector('.cb');
+ if(!b||document.hidden||(p&&!p.hidden))return;
+ b.classList.add('knock');setTimeout(function(){b.classList.remove('knock')},5400);
+}
+setTimeout(knock,6000);setInterval(knock,30000);
 })();
 </script>
 <div class="flt" hidden role="status"><div class="fh"><span id="fl"></span><button class="fx" data-fr="Effacer">Clear</button></div><div class="fch" id="fch" hidden></div></div><button class="up" aria-label="Back to top">↑</button>
