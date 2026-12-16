@@ -1309,7 +1309,7 @@ function pickVoice(){if(!hasSpeech())return null;var vs=speechSynthesis.getVoice
   else{if(l==='en-gb'||l==='en-us')x+=2;if(/aria|jenny|guy|libby|ryan|sonia|samantha|daniel|serena|karen/i.test(n))x+=3}
   if(bad.test(n))x-=12;if(v.localService===false&&!/google|online|natural|neural/i.test(n))x-=1;return x}
  return m.sort(function(a,b){return sc(b)-sc(a)})[0]}
-function refreshVoice(){voice=pickVoice();snd.disabled=!voice;snd.style.opacity=voice?1:.4;if(!voice)R.classList.add('mute')}
+function refreshVoice(){voice=pickVoice();var ok=hasSpeech();snd.disabled=!ok;snd.style.opacity=ok?1:.4;if(!ok)R.classList.add('mute')}
 if(hasSpeech()){speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',refreshVoice)}
 function labels(){var u=UI[L];pp.setAttribute('aria-label',R.classList.contains('on')?u.pause:u.play);snd.setAttribute('aria-label',u.snd);
  ovt.textContent=ended?u.replay:u.watch;ov.setAttribute('aria-label',ended?u.replay:u.play);
@@ -1333,7 +1333,7 @@ function scene(i){clr();stopSpeech();idx=i;var my=++tok,words=show(i),total=est(
  function fin(){if(my!==tok)return;done++;if(done<2)return;yo.classList.remove('talk');[].forEach.call(words,function(w){w.classList.add('on');w.classList.remove('cu')});
   later(function(){if(my!==tok)return;if(i<N-1)scene(i+1);else finish()},450)}
  later(fin,total);
- if(voice&&!R.classList.contains('mute')){try{var u=new SpeechSynthesisUtterance(SP[L][i]);u.voice=voice;u.lang=voice.lang;u.rate=L==='fr'?.95:.98;u.pitch=1;speaking=true;
+ if(hasSpeech()&&!R.classList.contains('mute')){voice=voice&&voice.lang.toLowerCase().indexOf(L)===0?voice:pickVoice();try{var u=new SpeechSynthesisUtterance(SP[L][i]);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang=L==='fr'?'fr-FR':'en-US';u.rate=L==='fr'?.95:.98;u.pitch=1;speaking=true;
   u.onend=u.onerror=function(){fin()};speechSynthesis.speak(u);later(function(){if(speaking)fin()},total*2.2+3000)}catch(e){done++}}else{done++}}
 function finish(){tok++;ended=true;R.classList.remove('on');yo.classList.remove('talk');mark(N,false);[].forEach.call(seg.children,function(b){b.classList.add('done')});labels()}
 function start(){ended=false;R.classList.add('on');labels();scene(idx>=N?0:idx)}
